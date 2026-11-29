@@ -8,20 +8,23 @@ DBはSQLite（better-sqlite3＋Drizzle）。DBを触ってよいのは `src/adap
 | テーブル         | 主な列                                                                                                                                                                                                      | 説明                                                                                                                      |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `entity`         | `id`, `kind`（`person`／`group`）, `wikidata_qid?`, `musicbrainz_id?`, `display_name`, `description?`, `seed_at?`, `redirect_to?`, `created_at`                                                             | 主体（人物・グループ）。`seed_at` があれば起点（本人の好きな人）。統合された側は `redirect_to` で統合先を指す             |
-| `alias`          | `entity_id`, `name`, `lang`                                                                                                                                                                                 | 別名（表記揺れ、ペンネーム、各言語の名前、自動字幕の誤記）                                                                |
+| `alias`          | `entity_id`, `name`, `name_key`, `lang`                                                                                                                                                                     | 別名（表記揺れ、ペンネーム、各言語の名前、自動字幕の誤記）。`name_key` は正規化した名前（[名寄せ](#名前の正規化)）        |
 | `membership`     | `group_id`, `person_id`, `role?`                                                                                                                                                                            | グループの所属                                                                                                            |
 | `work`           | `id`, `title`, `wikidata_qid?`, `created_at`                                                                                                                                                                | 作品。ノードにはしないが、独立した記録として持つ（[ADR 0023](../decisions/0023-works-as-records-overlaps-by-creator.md)） |
 | `work_creator`   | `work_id`, `entity_id`, `role`（`author`／`lyricist`／`composer`／`performer`／`director`）                                                                                                                 | 作品と作り手の多対多                                                                                                      |
 | `work_mark`      | `work_id`, `created_at`                                                                                                                                                                                     | 本人が「気になる」を付けた作品。マークはこの1種類だけ（[ADR 0022](../decisions/0022-overlaps-of-seed-people-as-core.md)） |
 | `source_doc`     | `id`, `kind`（`url`／`paste`／`transcript`／`wikipedia`）, `url?`, `video_id?`, `found_by`（`manual`／`search`）, `title?`, `lang`, `content_hash`, `text_path`, `timeline_path?`, `fetched_at`             | 抽出に使った本文。全文は `text_path` のファイルにのみ保存する。`transcript` は動画の文字起こしで、`url` は動画のURL       |
-| `edge`           | `id`, `subject_id`, `object_id`, `polarity`, `attribution`, `status`, `origin`（`wikidata`／`llm`／`manual`）, `created_at`, `updated_at`                                                                   | 「subjectがobjectを好き」という線                                                                                         |
+| `edge`           | `id`, `subject_id`, `object_id?`, `polarity`, `attribution`, `status`, `origin`（`wikidata`／`llm`／`manual`）, `created_at`, `updated_at`                                                                  | 「subjectがobjectを好き」という線。`object_id` は名寄せ待ちの間だけ null                                                  |
 | `evidence`       | `id`, `edge_id`, `source_doc_id`, `span_start`, `span_end`, `quote`（最大200字）, `quote_hash`, `match`（`exact`／`fuzzy`）, `start_sec?`, `work_id?`, `work_title_raw?`, `translation?`, `object_name_raw` | 線の根拠。`quote` は**本文側の文字列**で、`span_start`〜`span_end` は本文中の位置。1本の線に複数あってよい                |
 | `rejection_key`  | `subject_id`, `object_id`, `quote_hash`, `reason?`, `created_at`                                                                                                                                            | 却下の記録。再抽出で線が復活しないように使う                                                                              |
 | `extraction_run` | `id`, `source_doc_id`, `model`, `prompt_version`, `input_tokens`, `output_tokens`, `cached_input_tokens`, `cost_usd`, `dropped_quote_count`, `fuzzy_match_count`, `created_at`                              | LLM呼び出し1回分の記録                                                                                                    |
 | `job`            | `id`, `entity_id`, `sources_json`, `state`（`queued`／`running`／`done`／`failed`／`budget_exceeded`）, `estimate_usd`, `error?`, `created_at`, `updated_at`                                                | 調査ジョブ                                                                                                                |
 | `cost_ledger`    | `id`, `job_id?`, `run_id?`, `kind`（`llm`／`search`）, `usd`, `state`（`reserved`／`settled`／`released`）, `created_at`                                                                                    | 費用の予約と確定                                                                                                          |
 
-`entity.id` は `ent_` の後にULIDをつけた形式とする。QIDはIDにせず、列として持つ（ローカル人物とWikidataの人物を同じ扱いにするため）。`work.id` は `wrk_` の後にULIDをつける。
+`entity.id` は `ent_` の後にULIDをつけた形式とする（接頭辞は `src/domain/ids.ts`）。QIDはIDにせず、列として持つ（ローカル人物とWikidataの人物を同じ扱いにするため）。`work.id` は `wrk_` の後にULIDをつける。
+
+- スキーマは `src/adapters/db/schema.ts` に置き、変えたら `pnpm db:generate` でマイグレーション（`src/adapters/db/migrations/`）を作ってコミットする。`pnpm db:migrate` は、まだ当てていないマイグレーションだけを当てる。schema.ts とマイグレーションのずれは、テスト（`src/adapters/db/migrate.test.ts`）で検知する。
+- 列挙値は `src/domain/` の定数から CHECK 制約にする。確定した線は「主体・相手・極性・発言者」で1本にし、根拠は「線・本文・`quote_hash`」で重ねない。
 
 ## 列挙値
 
@@ -109,9 +112,14 @@ LLMの出力は、構造化出力で次の形に固定する（スキーマは `
 
 1. LLMが返す相手は名前（`object_name`）だけ。
 2. ローカルDBの `alias` で、正規化後の名前と完全一致するものを探す。1件に決まれば確定とする。
-3. 決まらなければ、Wikidataの `wbsearchentities` を日本語と英語で検索する。職業（作家・音楽家など）で絞り込み、1件に決まれば確定とする。
-4. それでも決まらなければ、線を `pending_resolution` にして、S7で本人に選んでもらう。
+3. 決まらなければ、Wikidataの `wbsearchentities` を日本語と英語で検索する。職業（作家・音楽家など）で絞り込み、1件に決まれば確定とする。確定した主体には、LLMが返した名前を別名として登録する。職業とグループの種類の一覧は `src/domain/resolution.ts` に置く。
+4. それでも決まらなければ、線を `pending_resolution` にして、S7で本人に選んでもらう。Wikidataに接続できない場合も、調査を止めずに `pending_resolution` にする。同じ起点・極性・発言者で、同じ名前（正規化後）の名寄せ待ちは、1本の線に根拠をまとめる。
 5. 自動では**統合しない**。
+6. 相手が起点自身になった発言（自分を好き）は、線にしない。
+
+### 名前の正規化
+
+`src/domain/name-key.ts`。NFKC、英字の小文字化、空白・中黒（`・`）・ピリオドの除去を行う。ひらがなとカタカナは区別する（揺れは別名の登録で吸収する）。作品の題名は、さらに題名を囲む括弧（`『』「」` など）を除く。Wikidataで作品を検索するときも、括弧を除いた題名を使う。
 
 - ソロプロジェクトの名義は、グループの主体を作らず、本人の `alias` に登録する（[ADR 0023](../decisions/0023-works-as-records-overlaps-by-creator.md)）。別名は S4 から追加でき、追加したときは `pending_resolution` の線のうち、その別名に一致するものを確定する。
 
@@ -122,7 +130,7 @@ LLMの出力は、構造化出力で次の形に固定する（スキーマは `
 1. 作品名（`work_title`）だけでは決めない。相手の主体が確定してから行う。
 2. ローカルDBで、その主体を作り手に持ち、正規化後の題名が一致する作品があれば、それを使う。
 3. なければ、作品名で Wikidata を検索し、作り手（P50 著者、P676 作詞者、P86 作曲者、P175 演奏者、P57 監督）がその主体である候補に絞る。マンガの作者は P50 で取る。1件に決まれば作品を作る。
-4. 決まらなければ、作品のない根拠として保存し、`work_title_raw` に作品名を残す（線そのものは作る）。作品の確定は、後でS4から行える。
+4. 決まらなければ、作品のない根拠として保存し、`work_title_raw` に作品名を残す（線そのものは作る）。作品の確定は、後でS4から行える。作品が決まった場合も、`work_title_raw` は残す。
 
 ### 統合（merge）
 
@@ -138,6 +146,7 @@ LLMの出力は、構造化出力で次の形に固定する（スキーマは `
 - 線を却下すると、その線の根拠ごとに `rejection_key(subject, object, quote_hash)` を記録する。
 - 再抽出で同じキーの線が出た場合は、`rejected` のまま根拠を追加する。
 - 却下済みの線に、別の引用（別の `quote_hash`）の根拠が新しく見つかった場合は、`unverified` に戻して再確認に回す。線の数を増やしたいからではなく、新しい根拠がある以上、判断し直す価値があるため。
+- 名寄せ待ちの確定などで新しくできた線は、根拠のどれもが却下済みの引用なら `rejected` にする。
 
 ## キャッシュ
 

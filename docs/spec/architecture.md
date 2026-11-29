@@ -39,7 +39,7 @@ Windows 11 で動くこと。npm scripts の中ではシェル固有の構文（
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `src/domain/`          | 列挙値、引用照合と正規化、極性の表示ルール、並び順、予算計算、事前フィルタ、名寄せの判定ロジック。**入出力も時刻も乱数も扱わない**                       | なし（外部パッケージも使わない）                      |
 | `src/app/`             | ユースケース（検索、起点、調査、名寄せ、統合、重なり、確認）と、ポート（`EntityRepo`、`LlmExtractor`、`WikidataClient`、`Clock` などのインターフェース） | `domain`                                              |
-| `src/adapters/`        | ポートの実装。`db/`、`wikidata/`、`wikipedia/`、`musicbrainz/`、`web/`（URLの取得とReadability）、`anthropic/`、`search/`、`clock/`                      | `domain`、`app` のポート定義（`src/app/ports/`）      |
+| `src/adapters/`        | ポートの実装。`db/`、`wikidata/`、`wikipedia/`、`musicbrainz/`、`web/`（URLの取得とReadability）、`anthropic/`、`search/`、`clock/`、`id/`（ULID）       | `domain`、`app` のポート定義（`src/app/ports/`）      |
 | `src/shared/contract/` | APIとLLM出力の Zod スキーマと、そこから導いた型                                                                                                          | `domain`（列挙値の再利用のみ）、`zod`                 |
 | `src/shared/config/`   | 設定と環境変数の読み込み                                                                                                                                 | `zod`                                                 |
 | `src/server/`          | Honoのルート（`routes/`）と composition root（`main.ts`）                                                                                                | `app`、`shared`。adapters を使えるのは `main.ts` だけ |
@@ -96,7 +96,7 @@ tunagaru/
 │  │  ├─ ports/                インターフェースだけ
 │  │  └─ usecases/
 │  ├─ adapters/    AGENTS.md
-│  │  ├─ db/  wikidata/  wikipedia/  musicbrainz/  web/  anthropic/  search/  clock/
+│  │  ├─ db/  wikidata/  wikipedia/  musicbrainz/  web/  anthropic/  search/  clock/  id/
 │  ├─ shared/
 │  │  ├─ contract/
 │  │  └─ config/
