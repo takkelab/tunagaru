@@ -1,6 +1,6 @@
 # 進め方
 
-実装は主に Claude Code が担い、本人がPRをレビューしてマージする。
+実装は主に Claude Code が担い、本人がPRをレビューする。マージは、本人が許可したPRだけ Claude Code が行う。
 この章は、**人が見ていなくても品質が崩れない**ための約束事を定める（[ADR 0017](../decisions/0017-step-branch-pr-and-mechanical-prevention.md)）。
 
 ## 1ステップの流れ
@@ -15,7 +15,7 @@
    - このステップで書いた・更新したADR
    - 本人に判断してほしいこと（あれば）
    - 末尾に `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
-6. **レビュー**: 本人がレビューしてマージする。Claude Code はマージしない。
+6. **レビュー**: 本人がレビューする。本人がそのPRについて「マージしてよい」と言ったら、Claude Code が rebase merge でマージし、手元の main を最新にする。許可がなければマージしない（[ADR 0028](../decisions/0028-merge-when-asked.md)）。
 
 「完了」と言ってよいのは、4の完了条件がすべて通ったときだけ。通らない条件がある場合は、そう書いてPRを出す（隠さない）。
 

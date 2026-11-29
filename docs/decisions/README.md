@@ -50,7 +50,7 @@
 | [0014](0014-git-hooks-and-ci.md)                              | git＋Claude Codeのフック＋lefthook＋GitHub Actions                                     | 採用（公開範囲は 0019 で変更）                     |
 | [0015](0015-record-replay-for-external-apis.md)               | 外部APIのテストは録画再生、liveは手元でのみ実行する                                    | 採用                                               |
 | [0016](0016-agents-md-hierarchy.md)                           | AGENTS.mdを正とし、ディレクトリごとに指示ファイルを置く                                | 採用                                               |
-| [0017](0017-step-branch-pr-and-mechanical-prevention.md)      | 1ステップ＝1ブランチ＝1PR、再発防止は機械的な対策を優先する                            | 採用                                               |
+| [0017](0017-step-branch-pr-and-mechanical-prevention.md)      | 1ステップ＝1ブランチ＝1PR、再発防止は機械的な対策を優先する                            | 採用（マージは 0028 で変更）                       |
 | [0018](0018-schema-generation-and-snapshots.md)               | スキーマ生成とずれ検知、スナップショットテスト                                         | 採用                                               |
 | [0019](0019-public-repository-safeguards.md)                  | リポジトリを公開し、著作物と秘密情報の流出を機械的に防ぐ                               | 採用                                               |
 | [0020](0020-harness-implementation-details.md)                | ハーネスの実装上の細かな決定                                                           | 採用                                               |
@@ -61,3 +61,4 @@
 | [0025](0025-prototype-first-then-auto-investigation.md)       | 試作品を先に縦に一本通し、自動調査はその次に足す                                       | 採用（受け入れテストは 0026 で変更）               |
 | [0026](0026-sensibility-shelf-first-and-wider-likes.md)       | 好きな人の感性に触れることを芯にし、棚を主にして、「好き」の対象を映画とマンガに広げる | 採用                                               |
 | [0027](0027-send-full-text-and-prefilter-only-long-text.md)   | 短い本文は丸ごと送り、事前フィルタは長い本文にだけかける                               | 採用                                               |
+| [0028](0028-merge-when-asked.md)                              | 本人が「マージしてよい」と言ったPRだけ、Claude Code がマージする                       | 採用                                               |
