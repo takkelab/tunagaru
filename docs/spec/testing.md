@@ -22,9 +22,14 @@
 
 - 外部APIのクライアントは、`fetch` を差し替えられるように作る（adaptersのコンストラクタで `fetchImpl` を受け取る）。
 - `pnpm cassette:record <name>` は、実APIを呼んで、リクエストとレスポンスを `test/fixtures/cassettes/<name>.json` に保存する。録画できるホストは許可リスト（Wikipedia、Wikidata、MusicBrainz、Anthropic）に限る（[fixtureの出どころ](#fixtureの出どころ)）。
+  - 録画の手順は `tools/cassette/scenarios.ts` に、名前ごとに書く。手順はポートだけを受け取り、adapters を組み立てるのは `tools/cassette/record.mjs` とテストに限る（[R5](architecture.md#lintで強制する設計ルール)）。テストは同じ手順を、再生用の fetch で組み立てたポートで実行する。
+  - `--url <url>` を付けると、そのページを URL取得アダプタで取って録画する（robots.txt も録画する）。
+  - コミットする cassette は、録画のときに `test/fixtures/PROVENANCE.json` へ出どころを登録する（Wikidata は CC0、Wikipedia は応答の版 `wgRevisionId` と CC BY-SA）。
   - 実行前に予算を確認する。Anthropicへの呼び出しは、`cost_ledger` に記録する。
   - 保存する前に、`x-api-key`、`authorization`、`cookie` などのヘッダーと、クエリの中のキーを除去する。`tools/lint/cassette-secrets.mjs` で、除去されていることを検査する（[architecture R12](architecture.md#lintで強制する設計ルール)）。
-- `pnpm test` は再生だけを行う。cassette がない、またはリクエストが一致しない場合は**失敗する**（勝手に実APIを呼ばない）。
+- `pnpm test` は再生だけを行う。cassette がない、またはリクエストが一致しない場合は**失敗する**（勝手に実APIを呼ばない）。`test/setup/no-network.ts` で、テストの中で本物の `fetch` が呼ばれたら失敗させる。
+- URL取得アダプタのテストは、`test/fixtures/web/` の架空のHTMLから、テストの中で cassette を組み立てる（`syntheticCassette`）。
+- Anthropic の cassette は、予算の確認と `cost_ledger` への記録を入れるまで録画しない（`pnpm cassette:record` が拒否する）。それまでのアダプタのテストは、手で書いた応答の cassette（`node tools/cassette/make-anthropic-synthetic.ts` で作る）を使う。SDK の送る本文が変わると、`tools/cassette/make-anthropic-synthetic.test.ts` が失敗する。
 - 外部APIの仕様が変わったと疑われたら、録画し直し、差分をPRで見せる。
 
 ## fixtureの出どころ
@@ -62,10 +67,10 @@
 
 ## live と評価
 
-| コマンド         | 内容                                                                               | 必要なもの                      |
-| ---------------- | ---------------------------------------------------------------------------------- | ------------------------------- |
-| `pnpm test:live` | 実APIを少数だけ呼ぶスモークテスト（Wikidata検索、URL取得、Haikuで1回抽出）         | `ANTHROPIC_API_KEY`、予算の残り |
-| `pnpm eval`      | `eval/gold/` に対して、ソース別・モデル別に抽出品質を測る（[metrics](metrics.md)） | 同上                            |
+| コマンド         | 内容                                                                                               | 必要なもの                      |
+| ---------------- | -------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `pnpm test:live` | 実APIを少数だけ呼ぶスモークテスト（Wikidata検索、URL取得、Haikuで1回抽出。Haikuはステップ3で足す） | `ANTHROPIC_API_KEY`、予算の残り |
+| `pnpm eval`      | `eval/gold/` に対して、ソース別・モデル別に抽出品質を測る（[metrics](metrics.md)）                 | 同上                            |
 
 どちらも、実行前に見積もり額を表示して確認を求める（`--yes` で省略できる）。
 

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "accept": "application/json",
+          "anthropic-version": "2026-10-21",
+          "content-type": "application/json"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":2000,\"system\":\"本文から、人が好きな作り手を語った発言を抜き出してください。\",\"messages\":[{\"role\":\"user\",\"content\":\"<document>この文章は、テストのために書いた架空のインタビューです。登場する人物と発言は、すべて架空のものです。\\n\\n森野：高校生のころ、図書室で川辺みどりさんの『夜の温室』を読んだのが始まりです。いちばん好きな小説を聞かれたら、迷わずこの本を挙げます。\\n\\n森野：執筆中は、架空のバンドの「灯台守」のアルバムをずっと流しています。彼らの歌詞に強く影響を受けました。\\n</document>\"}],\"output_config\":{\"format\":{\"type\":\"json_schema\",\"schema\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"statements\"],\"properties\":{\"statements\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"subject_name\",\"object_name\",\"polarity\",\"quote\"],\"properties\":{\"subject_name\":{\"type\":\"string\"},\"object_name\":{\"type\":\"string\"},\"polarity\":{\"type\":\"string\",\"enum\":[\"likes\",\"influenced_by\"]},\"quote\":{\"type\":\"string\"}}}}}}}}}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\":\"msg_synthetic_01\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-haiku-5-5\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"statements\\\":[{\\\"subject_name\\\":\\\"森野しずく\\\",\\\"object_name\\\":\\\"川辺みどり\\\",\\\"polarity\\\":\\\"likes\\\",\\\"quote\\\":\\\"いちばん好きな小説を聞かれたら、迷わずこの本を挙げます。\\\"},{\\\"subject_name\\\":\\\"森野しずく\\\",\\\"object_name\\\":\\\"灯台守\\\",\\\"polarity\\\":\\\"influenced_by\\\",\\\"quote\\\":\\\"彼らの歌詞に強く影響を受けました。\\\"}]}\"}],\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":812,\"output_tokens\":143,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":0}}"
+      }
+    }
+  ]
+}

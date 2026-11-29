@@ -20,7 +20,7 @@
     "e2e": "playwright test",
     "check": "pnpm typecheck && pnpm lint && node tools/schema/gen.mjs --check && pnpm test",
     "cassette:record": "node tools/cassette/record.mjs",
-    "test:live": "node tools/scripts/stub.mjs test:live 2",
+    "test:live": "node tools/scripts/live.mjs",
     "eval": "node tools/scripts/stub.mjs eval 9",
     "metrics": "node tools/metrics/metrics.mjs",
     "dev": "node tools/scripts/stub.mjs dev 6",

@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts", "tools/**/*.test.ts"],
     exclude: ["**/node_modules/**", "test/e2e/**"],
+    // テストの中で本物の fetch が呼ばれたら失敗させる（docs/spec/testing.md#方針）
+    setupFiles: ["test/setup/no-network.ts"],
     testTimeout: 60_000,
     hookTimeout: 60_000,
     coverage: {

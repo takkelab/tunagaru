@@ -1,4 +1,52 @@
 {
   "version": 1,
-  "files": {}
+  "files": {
+    "cassettes/anthropic/structured.json": {
+      "source": "synthetic",
+      "input": "texts/synthetic-interview.txt",
+      "note": "手で書いた応答（実APIは呼んでいない）。リクエスト本文は SDK が送る形を偽の fetch で受け取ったもの。作り直しは node tools/cassette/make-anthropic-synthetic.ts"
+    },
+    "cassettes/wikidata/actor.json": {
+      "source": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E5%8D%97%E6%B2%99%E8%89%AF",
+      "retrieved": "2026-11-29",
+      "license": "CC0 1.0"
+    },
+    "cassettes/wikidata/director.json": {
+      "source": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E6%98%AF%E6%9E%9D%E8%A3%95%E5%92%8C",
+      "retrieved": "2026-11-29",
+      "license": "CC0 1.0"
+    },
+    "cassettes/wikidata/musician.json": {
+      "source": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E5%AE%87%E5%A4%9A%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB",
+      "retrieved": "2026-11-29",
+      "license": "CC0 1.0"
+    },
+    "cassettes/wikidata/novelist.json": {
+      "source": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E5%90%89%E6%9C%AC%E3%81%B0%E3%81%AA%E3%81%AA",
+      "retrieved": "2026-11-29",
+      "license": "CC0 1.0"
+    },
+    "cassettes/wikidata/search-en.json": {
+      "source": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=en&uselang=en&limit=5&search=Banana+Yoshimoto",
+      "retrieved": "2026-11-29",
+      "license": "CC0 1.0"
+    },
+    "texts/synthetic-interview.txt": {
+      "source": "synthetic",
+      "note": "架空のインタビューの本文（Anthropic アダプタのテストの入力）。人物・発言はすべて架空"
+    },
+    "web/article.html": {
+      "source": "synthetic",
+      "note": "架空のインタビュー記事のHTML（<p> の段落。Readability で読める）。人物・発言はすべて架空"
+    },
+    "web/br-article.html": {
+      "source": "synthetic",
+      "note": "架空の対談記事のHTML（<div> の中を <br> で区切ったもの。Readability で段落が取れない形。試作Bで確認した形を模した）。人物・発言はすべて架空"
+    }
+  }
 }

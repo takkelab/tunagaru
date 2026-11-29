@@ -51,6 +51,24 @@ export function loadCassette(name: string, options: { root?: string } = {}): Cas
   return JSON.parse(readFileSync(path, "utf8")) as Cassette;
 }
 
+/** test/fixtures/ のファイルを読む（synthetic の本文やHTMLを、テストで cassette に組み立てるため） */
+export function readFixture(rel: string, options: { root?: string } = {}): string {
+  return readFileSync(join(options.root ?? ROOT, "test", "fixtures", rel), "utf8");
+}
+
+/** 手で書いた応答（synthetic）から cassette を組み立てる。リクエストの本文は照合しない */
+export function syntheticCassette(
+  entries: { url: string; status?: number; headers?: Record<string, string>; body: string }[],
+): Cassette {
+  return {
+    version: 1,
+    interactions: entries.map((e) => ({
+      request: { method: "GET", url: e.url, headers: {}, body: null },
+      response: { status: e.status ?? 200, headers: e.headers ?? {}, body: e.body },
+    })),
+  };
+}
+
 /** cassette を順に再生する fetch。method・URL・本文が一致しなければ失敗する */
 export function createReplayFetch(cassette: Cassette): FetchLike {
   const remaining = [...cassette.interactions];
