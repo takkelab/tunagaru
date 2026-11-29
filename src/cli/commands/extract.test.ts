@@ -29,7 +29,7 @@ function deps(overrides: Partial<ExtractCommandDeps> = {}) {
 }
 
 describe("pnpm cli extract --dry-run", () => {
-  it("貼り付けの本文から、フィルタ前後のトークン数と見積もり額（円）を表示する", async () => {
+  it("貼り付けの本文から、送り方とトークン数と見積もり額（円）を表示する", async () => {
     const { d, lines } = deps();
     const code = await runExtractCommand(
       ["--source", "paste", ARTICLE, "--subject", "青井", "--dry-run"],
@@ -39,8 +39,8 @@ describe("pnpm cli extract --dry-run", () => {
     expect(lines.join("\n")).toMatchSnapshot();
   });
 
-  it("該当する段落がなければ、0円と表示する", async () => {
-    const { d, lines } = deps({ readText: () => "今日は晴れです。\n明日は雨です。" });
+  it("2万トークンを超える本文で該当する段落がなければ、0円と表示する", async () => {
+    const { d, lines } = deps({ readText: () => "今日は晴れです。\n".repeat(3000) });
     const code = await runExtractCommand(["--source", "paste", "none.txt", "--dry-run"], d);
     expect(code).toBe(0);
     expect(lines.join("\n")).toMatchSnapshot();

@@ -44,6 +44,8 @@ describe("live: Anthropic（Haiku で1回抽出）", () => {
 
     expect(result.run).not.toBeNull();
     expect(yen).toBeLessThan(1);
+    // 川辺みどりの段落は語を含まないが、本文を丸ごと送るので抜き出せる（ADR 0027）
     expect(result.located.map((s) => s.object_name).join(" ")).toMatch(/灯台守|白石港/);
+    expect(result.located.map((s) => s.object_name)).toContain("川辺みどり");
   });
 });

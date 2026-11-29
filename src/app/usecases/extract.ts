@@ -1,5 +1,5 @@
 // 抽出のユースケース（docs/spec/data.md#事前フィルタ、#引用照合）。
-// 事前フィルタ → LLM（構造化出力）→ 引用照合の順に行う。DBへの保存とキャッシュはステップ4・5で足す。
+// 送る本文の選択（短ければ丸ごと、長ければ事前フィルタ。ADR 0027）→ LLM（構造化出力）→ 引用照合の順に行う。DBへの保存とキャッシュはステップ4・5で足す。
 import { estimateUsd, type ModelPrice, type TokenUsage } from "../../domain/cost.ts";
 import {
   buildExtractionUserMessage,
@@ -7,11 +7,14 @@ import {
   EXTRACTION_SYSTEM_PROMPT,
   type ExtractionSourceKind,
 } from "../../domain/extraction-prompt.ts";
-import { type PrefilterResult, prefilter } from "../../domain/prefilter.ts";
+import { type PrefilterResult, selectTextToSend } from "../../domain/prefilter.ts";
 import { type LocatedQuote, locateQuote, type QuoteDropReason } from "../../domain/quote/locate.ts";
 import type { ExtractedStatement, ExtractionOutput } from "../../domain/statement.ts";
 import { estimateTokens } from "../../domain/tokens.ts";
 import type { LlmClient, OutputFormat, StructuredRequest } from "../ports/llm.ts";
+
+/** 丸ごと送る本文の上限（CLI の表示用に再 export する） */
+export { FULL_TEXT_MAX_TOKENS } from "../../domain/prefilter.ts";
 
 export type ExtractionSource = {
   kind: ExtractionSourceKind;
@@ -86,7 +89,7 @@ export function planExtraction(
   settings: ExtractionSettings,
   output: Pick<OutputFormat<ExtractionOutput>, "jsonSchema">,
 ): ExtractionPlan {
-  const filtered = prefilter(source.body);
+  const filtered = selectTextToSend(source.body);
   const bodyTokens = {
     before: estimateTokens(source.body),
     after: estimateTokens(filtered.excerpt),

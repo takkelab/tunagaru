@@ -1,12 +1,15 @@
 // 事前フィルタのテスト。本文はすべて架空
 import { describe, expect, it } from "vitest";
 import {
+  FULL_TEXT_MAX_TOKENS,
   hasKeyword,
   PREFILTER_KEYWORDS_EN,
   PREFILTER_KEYWORDS_JA,
   prefilter,
+  selectTextToSend,
   splitParagraphs,
 } from "./prefilter.ts";
+import { estimateTokens } from "./tokens.ts";
 
 describe("hasKeyword", () => {
   it.each([
@@ -87,6 +90,7 @@ describe("prefilter", () => {
 
   it("該当する段落がなければ、抜粋は空", () => {
     expect(prefilter("今日は晴れ。\n明日は雨。")).toEqual({
+      mode: "filtered",
       paragraphs: [
         { start: 0, end: 6 },
         { start: 7, end: 12 },
@@ -94,5 +98,47 @@ describe("prefilter", () => {
       kept: [],
       excerpt: "",
     });
+  });
+});
+
+describe("selectTextToSend（ADR 0027）", () => {
+  it("しきい値を固定する", () => {
+    expect(FULL_TEXT_MAX_TOKENS).toBe(20_000);
+  });
+
+  it("2万トークン以下の本文は、語を含まなくても丸ごと送る", () => {
+    const body = "おすすめの一冊目は『夜の温室』です。\n\n何度も読み返しています。\n";
+    expect(selectTextToSend(body)).toEqual({
+      mode: "full",
+      paragraphs: [
+        { start: 0, end: 18 },
+        { start: 20, end: 32 },
+      ],
+      kept: [
+        { start: 0, end: 18 },
+        { start: 20, end: 32 },
+      ],
+      excerpt: "おすすめの一冊目は『夜の温室』です。\n\n何度も読み返しています。",
+    });
+  });
+
+  it("しきい値ちょうどは丸ごと、超えたら事前フィルタをかける", () => {
+    const filler = "天".repeat(FULL_TEXT_MAX_TOKENS - 10);
+    const atLimit = `${filler}\n好きな本の話です。`;
+    expect(estimateTokens(atLimit)).toBe(FULL_TEXT_MAX_TOKENS);
+    expect(selectTextToSend(atLimit).mode).toBe("full");
+    const over = `${filler}\n好きな本の話です。続き`;
+    expect(estimateTokens(over)).toBeGreaterThan(FULL_TEXT_MAX_TOKENS);
+    const result = selectTextToSend(over);
+    expect(result.mode).toBe("filtered");
+    expect(result.excerpt).toBe(`${filler}\n\n好きな本の話です。続き`);
+  });
+
+  it("長い本文で該当する段落がなければ、送る本文は空", () => {
+    const body = "天気の話。\n".repeat(FULL_TEXT_MAX_TOKENS / 4);
+    const result = selectTextToSend(body);
+    expect(result.mode).toBe("filtered");
+    expect(result.kept).toEqual([]);
+    expect(result.excerpt).toBe("");
   });
 });
