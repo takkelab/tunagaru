@@ -20,6 +20,14 @@ describe("gitleaks", () => {
     expect(r.output).toContain("leaks found");
   });
 
+  it("既定ルールにない形の偽の Anthropic のキーも検出する", () => {
+    // sk-ant-api03- 以外の形（既定ルールでは見逃す）
+    const fake = `sk-ant-usr-${randomAlnum(40)}`;
+    const r = scan({ "notes.md": `ANTHROPIC_API_KEY=${fake}\n` });
+    expect(r.status).toBe(1);
+    expect(r.output).toContain("leaks found");
+  });
+
   it("秘密情報がなければ終了コード0", () => {
     const r = scan({ "config.ts": 'export const key = process.env.ANTHROPIC_API_KEY ?? "";\n' });
     expect(r.status).toBe(0);

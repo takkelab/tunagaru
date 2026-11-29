@@ -44,7 +44,7 @@
 
 ## 秘密情報の検査
 
-- gitleaks を lefthook の pre-commit と CI で実行する（[R15](architecture.md#lintで強制する設計ルール)）。設定は `.gitleaks.toml` に置く。
+- gitleaks を lefthook の pre-commit と CI で実行する（[R15](architecture.md#lintで強制する設計ルール)）。設定は `.gitleaks.toml` に置く。既定ルールに加えて、`sk-ant-` で始まるキーをすべての形で検出するルールを足している（既定ルールは `sk-ant-api03-` などの決まった形しか検出しないため）。
 - gitleaks と `cassette-secrets.mjs` が検出できることを確かめるテストでは、偽のキーを**テストの実行時に生成**し、一時ディレクトリに書く。リポジトリには置かない。
 
 ## スナップショット

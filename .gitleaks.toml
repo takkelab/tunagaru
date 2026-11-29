@@ -8,3 +8,10 @@ useDefault = true
 [[allowlists]]
 description = "ロックファイルの integrity ハッシュは秘密情報ではない"
 paths = ['''(^|/)pnpm-lock\.yaml$''']
+
+# 既定ルールは sk-ant-api03- などの決まった形しか検出しないので、sk-ant- で始まるキーをすべて検出する
+[[rules]]
+id = "anthropic-any-key"
+description = "Anthropic のキー（sk-ant- で始まるすべての形）"
+regex = '''sk-ant-[a-z0-9]{2,10}-[A-Za-z0-9_\-]{20,}'''
+keywords = ["sk-ant-"]
