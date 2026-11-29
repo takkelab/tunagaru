@@ -1,0 +1,177 @@
+// 抽出のユースケース（docs/spec/data.md#事前フィルタ、#引用照合）。
+// 事前フィルタ → LLM（構造化出力）→ 引用照合の順に行う。DBへの保存とキャッシュはステップ4・5で足す。
+import { estimateUsd, type ModelPrice, type TokenUsage } from "../../domain/cost.ts";
+import {
+  buildExtractionUserMessage,
+  EXTRACTION_PROMPT_VERSION,
+  EXTRACTION_SYSTEM_PROMPT,
+  type ExtractionSourceKind,
+} from "../../domain/extraction-prompt.ts";
+import { type PrefilterResult, prefilter } from "../../domain/prefilter.ts";
+import { type LocatedQuote, locateQuote, type QuoteDropReason } from "../../domain/quote/locate.ts";
+import type { ExtractedStatement, ExtractionOutput } from "../../domain/statement.ts";
+import { estimateTokens } from "../../domain/tokens.ts";
+import type { LlmClient, OutputFormat, StructuredRequest } from "../ports/llm.ts";
+
+export type ExtractionSource = {
+  kind: ExtractionSourceKind;
+  title: string | null;
+  /** 正規化前の本文。照合と保存の位置は、この文字列の上で数える */
+  body: string;
+};
+
+export type ExtractionSettings = {
+  model: string;
+  maxOutputTokens: number;
+  price: ModelPrice;
+};
+
+export type ExtractionPlan = {
+  model: string;
+  promptVersion: string;
+  prefilter: PrefilterResult;
+  /** 本文の見積もりトークン数（事前フィルタの前と後） */
+  bodyTokens: { before: number; after: number };
+  /** 送るトークン数の見積もり（システムプロンプトを含む）。送らない場合は0 */
+  promptTokens: number;
+  maxOutputTokens: number;
+  estimateUsd: number;
+  /** 該当する段落がなければ null（LLMを呼ばない） */
+  request: StructuredRequest | null;
+};
+
+export type LocatedStatement = Omit<ExtractedStatement, "quote"> & { evidence: LocatedQuote };
+
+export type DroppedStatement = {
+  statement: ExtractedStatement;
+  reason: QuoteDropReason;
+  similarity: number;
+};
+
+export type ExtractionRun = {
+  model: string;
+  promptVersion: string;
+  usage: TokenUsage;
+  costUsd: number;
+};
+
+export type ExtractionResult =
+  | {
+      ok: true;
+      plan: ExtractionPlan;
+      /** LLMを呼んだ場合の記録。該当する段落がなく呼ばなかった場合は null */
+      run: ExtractionRun | null;
+      located: LocatedStatement[];
+      dropped: DroppedStatement[];
+      fuzzyMatchCount: number;
+    }
+  | {
+      ok: false;
+      plan: ExtractionPlan;
+      run: ExtractionRun;
+      /** truncated: 出力が上限で切れた。invalid_output: スキーマに合わない */
+      reason: "truncated" | "invalid_output";
+      message: string;
+    };
+
+export type ExtractionDeps = {
+  llm: LlmClient;
+  output: OutputFormat<ExtractionOutput>;
+};
+
+/** LLMを呼ばずに、事前フィルタと見積もりだけを行う（--dry-run） */
+export function planExtraction(
+  source: ExtractionSource,
+  subjectNames: readonly string[],
+  settings: ExtractionSettings,
+  output: Pick<OutputFormat<ExtractionOutput>, "jsonSchema">,
+): ExtractionPlan {
+  const filtered = prefilter(source.body);
+  const bodyTokens = {
+    before: estimateTokens(source.body),
+    after: estimateTokens(filtered.excerpt),
+  };
+  const base = {
+    model: settings.model,
+    promptVersion: EXTRACTION_PROMPT_VERSION,
+    prefilter: filtered,
+    bodyTokens,
+    maxOutputTokens: settings.maxOutputTokens,
+  };
+  if (filtered.kept.length === 0) {
+    return { ...base, promptTokens: 0, estimateUsd: 0, request: null };
+  }
+  const user = buildExtractionUserMessage({
+    kind: source.kind,
+    title: source.title,
+    subjectNames,
+    excerpt: filtered.excerpt,
+  });
+  const tokens = estimateTokens(EXTRACTION_SYSTEM_PROMPT) + estimateTokens(user);
+  return {
+    ...base,
+    promptTokens: tokens,
+    estimateUsd: estimateUsd(tokens, settings.maxOutputTokens, settings.price),
+    request: {
+      model: settings.model,
+      system: EXTRACTION_SYSTEM_PROMPT,
+      user,
+      schema: output.jsonSchema,
+      maxTokens: settings.maxOutputTokens,
+    },
+  };
+}
+
+export async function extractLikes(
+  deps: ExtractionDeps,
+  source: ExtractionSource,
+  subjectNames: readonly string[],
+  settings: ExtractionSettings,
+): Promise<ExtractionResult> {
+  const plan = planExtraction(source, subjectNames, settings, deps.output);
+  if (plan.request === null) {
+    return { ok: true, plan, run: null, located: [], dropped: [], fuzzyMatchCount: 0 };
+  }
+
+  const res = await deps.llm.structured(plan.request);
+  const run: ExtractionRun = {
+    model: res.model,
+    promptVersion: plan.promptVersion,
+    usage: res.usage,
+    costUsd: res.costUsd,
+  };
+  if (res.output === null) {
+    return {
+      ok: false,
+      plan,
+      run,
+      reason: res.stopReason === "max_tokens" ? "truncated" : "invalid_output",
+      message: `出力を JSON として読めませんでした（stop_reason=${res.stopReason ?? "null"}）`,
+    };
+  }
+  const parsed = deps.output.parse(res.output);
+  if (!parsed.ok) {
+    return { ok: false, plan, run, reason: "invalid_output", message: parsed.error };
+  }
+
+  const located: LocatedStatement[] = [];
+  const dropped: DroppedStatement[] = [];
+  for (const statement of parsed.value.statements) {
+    // 別名は名寄せ（ステップ4）のあとで足す。いまは LLM が返した名前だけで確かめる
+    const result = locateQuote(source.body, statement.quote, [statement.object_name]);
+    if (result.ok) {
+      const { quote: _, ...rest } = statement;
+      located.push({ ...rest, evidence: result });
+    } else {
+      dropped.push({ statement, reason: result.reason, similarity: result.similarity });
+    }
+  }
+  return {
+    ok: true,
+    plan,
+    run,
+    located,
+    dropped,
+    fuzzyMatchCount: located.filter((s) => s.evidence.match === "fuzzy").length,
+  };
+}

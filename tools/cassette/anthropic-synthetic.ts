@@ -1,6 +1,6 @@
 // Anthropic アダプタのテスト用の、手で書いた（synthetic）リクエストと応答。実APIは呼ばない。
 // cassette（test/fixtures/cassettes/anthropic/structured.json）は make-anthropic-synthetic.ts で作る。
-// 実APIでの確認はステップ3（抽出器）で行う。
+// 実APIでの確認は test/live/extract.live.test.ts（pnpm test:live）で行う。
 import type { StructuredRequest } from "../../src/app/ports/llm.ts";
 import { readFixture } from "./cassette.ts";
 

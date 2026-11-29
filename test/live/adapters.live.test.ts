@@ -1,5 +1,5 @@
 // 実APIを呼ぶスモークテスト（pnpm test:live）。手元でのみ実行し、CIでは実行しない（ADR 0015）
-// Anthropic の呼び出しはステップ3（抽出器）で足す。
+// Anthropic の呼び出しは extract.live.test.ts にある。
 import { describe, expect, it } from "vitest";
 import { HttpPageFetcher } from "../../src/adapters/web/page-fetcher.ts";
 import { WikidataHttpClient } from "../../src/adapters/wikidata/client.ts";

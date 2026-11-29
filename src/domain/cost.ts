@@ -31,3 +31,27 @@ export function costUsd(usage: TokenUsage, price: ModelPrice): number {
     usage.cacheCreationInputTokens * price.cacheWritePerMTok;
   return (micro * factor) / 1_000_000;
 }
+
+/**
+ * 呼ぶ前の見積もり（docs/spec/data.md#予算）。
+ * 送るトークン数 × 入力単価 + 出力の上限トークン数 × 出力単価。キャッシュは効かないものとして高めに見る。
+ */
+export function estimateUsd(
+  promptTokenCount: number,
+  maxOutputTokens: number,
+  price: ModelPrice,
+): number {
+  return costUsd(
+    {
+      inputTokens: promptTokenCount,
+      outputTokens: maxOutputTokens,
+      cacheReadInputTokens: 0,
+      cacheCreationInputTokens: 0,
+    },
+    price,
+  );
+}
+
+export function usdToYen(usd: number, yenPerUsd: number): number {
+  return usd * yenPerUsd;
+}

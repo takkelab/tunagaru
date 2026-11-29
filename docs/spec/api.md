@@ -80,7 +80,7 @@ CLI（`src/cli/`）は、server と同じ `src/app/` のユースケースを直
 | `pnpm cli search <q>`                                            | 検索する                                                      |
 | `pnpm cli seed <name or QID>`                                    | 起点に追加する                                                |
 | `pnpm cli investigate <name or QID> --source <kind> [--dry-run]` | 調査する。`--dry-run` ではLLMを呼ばずに見積もりだけを表示する |
-| `pnpm cli extract --source <kind> <url or file> --dry-run`       | 抽出器の単体での確認                                          |
+| `pnpm cli extract --source <kind> <url or file> --dry-run`       | 抽出器の単体での確認（`--dry-run` なしはステップ5から）       |
 | `pnpm cli overlaps`                                              | 重なりの一覧を表示する                                        |
 | `pnpm cli budget`                                                | 当月の使用額と残額を表示する                                  |
 

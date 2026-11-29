@@ -36,6 +36,10 @@
       "retrieved": "2026-11-29",
       "license": "CC0 1.0"
     },
+    "texts/synthetic-article.txt": {
+      "source": "synthetic",
+      "note": "架空のインタビュー記事の本文（事前フィルタと pnpm cli extract --dry-run のテストの入力）。人物・作品・発言はすべて架空"
+    },
     "texts/synthetic-interview.txt": {
       "source": "synthetic",
       "note": "架空のインタビューの本文（Anthropic アダプタのテストの入力）。人物・発言はすべて架空"

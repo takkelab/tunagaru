@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { costUsd, type ModelPrice, promptTokens, type TokenUsage } from "./cost.ts";
+import {
+  costUsd,
+  estimateUsd,
+  type ModelPrice,
+  promptTokens,
+  type TokenUsage,
+  usdToYen,
+} from "./cost.ts";
 
 const haiku: ModelPrice = {
   inputPerMTok: 0.1,
@@ -56,5 +63,18 @@ describe("promptTokens", () => {
         }),
       ),
     ).toBe(6);
+  });
+});
+
+describe("estimateUsd", () => {
+  it.each([
+    ["入力と出力の上限", 10_000, 4_000, haiku, 0.003],
+    ["しきい値を超えると5倍", 200_000, 0, haiku, 0.1],
+  ])("%s", (_, prompt, maxOutput, price, expected) => {
+    expect(estimateUsd(prompt, maxOutput, price)).toBeCloseTo(expected, 10);
+  });
+
+  it("円に換算する", () => {
+    expect(usdToYen(0.002, 150)).toBeCloseTo(0.3, 10);
   });
 });
