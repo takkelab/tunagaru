@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E5%90%89%E6%9C%AC%E3%81%B0%E3%81%AA%E3%81%AA",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "age": "0",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:11:52 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.migration-687db6cccb-dtxx5",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"1779915919\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "df1d6e40-9ff8-4e1c-aae0-94df8e9bea95",
+          "x-search-id": "2257f3s55bkj3g8ztkw26q5xd"
+        },
+        "body": "{\"searchinfo\":{\"search\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\"},\"search\":[{\"id\":\"Q238970\",\"title\":\"Q238970\",\"pageid\":232329,\"concepturi\":\"http://www.wikidata.org/entity/Q238970\",\"repository\":\"wikidata\",\"url\":\"//www.wikidata.org/wiki/Q238970\",\"display\":{\"label\":{\"value\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\",\"language\":\"ja\"},\"description\":{\"value\":\"\\u65e5\\u672c\\u306e\\u5c0f\\u8aac\\u5bb6\",\"language\":\"ja\"}},\"label\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\",\"description\":\"\\u65e5\\u672c\\u306e\\u5c0f\\u8aac\\u5bb6\",\"match\":{\"type\":\"label\",\"language\":\"ja\",\"text\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\"}}],\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q238970&props=labels%7Cdescriptions%7Caliases%7Csitelinks&languages=ja%7Cen&sitefilter=jawiki%7Cenwiki",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "age": "2",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:11:52 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-d4t2d",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"75307721\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "8256b882-8f5b-4602-a875-766d00e88c04"
+        },
+        "body": "{\"entities\":{\"Q238970\":{\"type\":\"item\",\"id\":\"Q238970\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Banana Yoshimoto\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"Japanese writer\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u65e5\\u672c\\u306e\\u5c0f\\u8aac\\u5bb6\"}},\"aliases\":{\"en\":[{\"language\":\"en\",\"value\":\"Yoshimoto Banana\"}],\"ja\":[{\"language\":\"ja\",\"value\":\"\\u3088\\u3057\\u3082\\u3068\\u3070\\u306a\\u306a\"}]},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"Banana Yoshimoto\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\",\"badges\":[]}}}},\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fitem+%3Fprop+%3Fvalue+WHERE+%7B%0A++VALUES+%3Fitem+%7B+wd%3AQ238970+%7D%0A++VALUES+%3Fprop+%7B+wdt%3AP31+wdt%3AP106+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP800+%7D%0A++%3Fitem+%3Fprop+%3Fvalue+.%0A%7D",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "192",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:08:42 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"hit-local\", host;desc=\"cp5025\",co_id;desc=\"3360228286\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 hit, cp5025 pass",
+          "x-cache-status": "hit-local",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "2",
+          "x-request-id": "40e434f8-394e-476f-b6e5-c88512764f2d",
+          "x-served-by": "wdqs1019"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"prop\", \"value\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q5\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q36180\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q6625963\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q11774202\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q15949613\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P800\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q849015\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P800\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q2246971\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P800\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q115799118\"\n      }\n    } ]\n  }\n}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fwork+%3Fprop+%3Flinks+%3FjaLabel+%3FenLabel+WHERE+%7B%0A++VALUES+%3Fprop+%7B+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP161+%7D%0A++%3Fwork+%3Fprop+wd%3AQ238970+.%0A++%3Fwork+wikibase%3Asitelinks+%3Flinks+.%0A++OPTIONAL+%7B+%3Fwork+rdfs%3Alabel+%3FjaLabel+.+FILTER%28LANG%28%3FjaLabel%29+%3D+%22ja%22%29+%7D%0A++OPTIONAL+%7B+%3Fwork+rdfs%3Alabel+%3FenLabel+.+FILTER%28LANG%28%3FenLabel%29+%3D+%22en%22%29+%7D%0A%7D%0AORDER+BY+DESC%28%3Flinks%29+%3Fwork%0ALIMIT+120",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "1",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:11:54 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"1298422724\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "107",
+          "x-request-id": "9ee239b0-2c71-46e8-8adb-96daaeb103bf",
+          "x-served-by": "wdqs1016"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"work\", \"prop\", \"links\", \"jaLabel\", \"enLabel\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q2246971\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Kitchen\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"キッチン\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"16\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q849015\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"NP\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"N・P\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"9\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3999988\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Goodbye Tsugumi\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"TUGUMI\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"5\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q7989525\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Moonlight Shadow\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"ムーンライト・シャドウ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"4\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3614686\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Amrita\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"アムリタ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3780348\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Hardboiled & Hard Luck\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"ハードボイルド／ハードラック\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3910870\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Kanashii Yokan\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"哀しい予感\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3964846\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Asleep\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"白河夜船\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q60986881\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Dead-end memories\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"デッドエンドの思い出\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q11256137\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Argentine Hag\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"アルゼンチンババア\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q16524508\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3793627\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"海のふた\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3838413\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Lizard\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"とかげ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q5209667\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Daisy's Life\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"ひな菊の人生\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q11260460\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Utakata\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"うたかた\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q11305529\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Sanctuary\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"サンクチュアリ(小説)\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q115799118\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Shirakawa yofune o yobune\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q21190279\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3621813\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"虹\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3667775\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"チエちゃんと私\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3704975\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Iruka\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"イルカ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3786534\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Honeymoon\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3793650\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3818162\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3819744\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3962919\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q7745242\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"The Lake\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q119803026\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"N・P\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126476497\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126697080\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Goodbye Tsugumi\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126697805\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Hardboiled & Hard Luck\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126720183\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Amrita\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126720205\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"海のふた\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q126724755\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"とかげ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q131923358\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q132685923\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q141009399\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Dead-End Memories\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    } ]\n  }\n}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q849015%7CQ2246971%7CQ3999988&props=labels%7Cdescriptions%7Caliases%7Csitelinks&languages=ja%7Cen&sitefilter=jawiki%7Cenwiki",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "age": "2",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:11:54 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-pfv4d",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"332556151\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "f0084990-11eb-4cd5-8bba-22f171c1457e"
+        },
+        "body": "{\"entities\":{\"Q849015\":{\"type\":\"item\",\"id\":\"Q849015\",\"labels\":{\"ja\":{\"language\":\"ja\",\"value\":\"N\\u30fbP\"},\"en\":{\"language\":\"en\",\"value\":\"NP\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"novel by Banana Yoshimoto\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\\u306b\\u3088\\u308b\\u6587\\u5b66\\u4f5c\\u54c1\"}},\"aliases\":{\"en\":[{\"language\":\"en\",\"value\":\"N.P.\"}]},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"NP (novel)\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"N\\u30fbP\",\"badges\":[]}}},\"Q2246971\":{\"type\":\"item\",\"id\":\"Q2246971\",\"labels\":{\"ja\":{\"language\":\"ja\",\"value\":\"\\u30ad\\u30c3\\u30c1\\u30f3\"},\"en\":{\"language\":\"en\",\"value\":\"Kitchen\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"1988 novel by Banana Yoshimoto\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\\u306e\\u5c0f\\u8aac\"}},\"aliases\":{},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"Kitchen (novel)\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"\\u30ad\\u30c3\\u30c1\\u30f3 (\\u5c0f\\u8aac)\",\"badges\":[]}}},\"Q3999988\":{\"type\":\"item\",\"id\":\"Q3999988\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Goodbye Tsugumi\"},\"ja\":{\"language\":\"ja\",\"value\":\"TUGUMI\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"1989 novel by Banana Yoshimoto\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u5409\\u672c\\u3070\\u306a\\u306a\\u306e\\u5c0f\\u8aac (1989)\"}},\"aliases\":{},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"Goodbye Tsugumi\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"TUGUMI\",\"badges\":[]}}}},\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fitem+%3Fprop+%3Fvalue+WHERE+%7B%0A++VALUES+%3Fitem+%7B+wd%3AQ849015+wd%3AQ2246971+wd%3AQ3999988+%7D%0A++VALUES+%3Fprop+%7B+wdt%3AP31+wdt%3AP106+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP800+%7D%0A++%3Fitem+%3Fprop+%3Fvalue+.%0A%7D",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "190",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:08:45 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"hit-local\", host;desc=\"cp5025\",co_id;desc=\"3679749697\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 hit, cp5025 pass",
+          "x-cache-status": "hit-local",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "1",
+          "x-request-id": "def214dc-be46-4342-9a1d-b8d1b52bb929",
+          "x-served-by": "wdqs1011"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"prop\", \"value\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q849015\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q7725634\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q849015\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q2246971\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q7725634\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q2246971\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3999988\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q7725634\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3999988\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q238970\"\n      }\n    } ]\n  }\n}"
+      }
+    }
+  ]
+}

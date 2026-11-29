@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=en&uselang=en&limit=5&search=Banana+Yoshimoto",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "age": "0",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:09:00 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-qckgp",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"1397910951\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9e50270c-b1a4-49be-a90b-feab4dba8808",
+          "x-search-id": "e8d8i1csanshgb2od9vmmb7kg"
+        },
+        "body": "{\"searchinfo\":{\"search\":\"Banana Yoshimoto\"},\"search\":[{\"id\":\"Q238970\",\"title\":\"Q238970\",\"pageid\":232329,\"concepturi\":\"http://www.wikidata.org/entity/Q238970\",\"repository\":\"wikidata\",\"url\":\"//www.wikidata.org/wiki/Q238970\",\"display\":{\"label\":{\"value\":\"Banana Yoshimoto\",\"language\":\"en\"},\"description\":{\"value\":\"Japanese writer\",\"language\":\"en\"}},\"label\":\"Banana Yoshimoto\",\"description\":\"Japanese writer\",\"match\":{\"type\":\"label\",\"language\":\"en\",\"text\":\"Banana Yoshimoto\"}}],\"success\":1}"
+      }
+    }
+  ]
+}

@@ -81,7 +81,7 @@ tunagaru/
 ├─ README.md                   起動方法だけ
 ├─ package.json  pnpm-lock.yaml  tsconfig.json  biome.json
 ├─ .dependency-cruiser.cjs  .markdownlint-cli2.jsonc  lefthook.yml  .gitleaks.toml
-├─ vitest.config.ts  playwright.config.ts  drizzle.config.ts
+├─ vitest.config.ts  vitest.live.config.ts  playwright.config.ts  drizzle.config.ts
 ├─ .env.example                ANTHROPIC_API_KEY など（.env は gitignore）
 ├─ .claude/
 │  └─ settings.json            Stopフック・PostToolUseフック
@@ -119,6 +119,8 @@ tunagaru/
 │  │  ├─ db/                   E2E用のseed
 │  │  ├─ texts/                本文のfixture（Wikipediaかsyntheticのみ）
 │  │  └─ local/                実サイトの録画（gitignore。手元専用）
+│  ├─ setup/                   Vitest の setup（テストの中の fetch を止める）
+│  ├─ live/                    pnpm test:live のテスト（実APIを呼ぶ。手元のみ）
 │  └─ e2e/
 ├─ eval/
 │  ├─ gold/                    正解リスト（本人が作る。コミットする）

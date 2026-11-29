@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&language=ja&uselang=ja&limit=5&search=%E5%8D%97%E6%B2%99%E8%89%AF",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "age": "2",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:09 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-fzd6v",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"2635488657\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "4e82ee32-a92c-4a4b-b5fe-a69ae26117c7",
+          "x-search-id": "e9jqqtsh1ac2i8gtmmk8e5j5"
+        },
+        "body": "{\"searchinfo\":{\"search\":\"\\u5357\\u6c99\\u826f\"},\"search\":[{\"id\":\"Q38277253\",\"title\":\"Q38277253\",\"pageid\":39643287,\"concepturi\":\"http://www.wikidata.org/entity/Q38277253\",\"repository\":\"wikidata\",\"url\":\"//www.wikidata.org/wiki/Q38277253\",\"display\":{\"label\":{\"value\":\"\\u5357\\u6c99\\u826f\",\"language\":\"ja\"},\"description\":{\"value\":\"\\u65e5\\u672c\\u306e\\u5973\\u512a\\u3001\\u30e2\\u30c7\\u30eb\",\"language\":\"ja\"}},\"label\":\"\\u5357\\u6c99\\u826f\",\"description\":\"\\u65e5\\u672c\\u306e\\u5973\\u512a\\u3001\\u30e2\\u30c7\\u30eb\",\"match\":{\"type\":\"label\",\"language\":\"ja\",\"text\":\"\\u5357\\u6c99\\u826f\"}}],\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q38277253&props=labels%7Cdescriptions%7Caliases%7Csitelinks&languages=ja%7Cen&sitefilter=jawiki%7Cenwiki",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "age": "0",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:10 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-zwrnt",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"1842525203\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "fb3f8146-fea2-45ec-882e-869b9103b79b"
+        },
+        "body": "{\"entities\":{\"Q38277253\":{\"type\":\"item\",\"id\":\"Q38277253\",\"labels\":{\"ja\":{\"language\":\"ja\",\"value\":\"\\u5357\\u6c99\\u826f\"},\"en\":{\"language\":\"en\",\"value\":\"Sara Minami\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"Japanese fashion model and actress (2002-)\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u65e5\\u672c\\u306e\\u5973\\u512a\\u3001\\u30e2\\u30c7\\u30eb\"}},\"aliases\":{\"en\":[{\"language\":\"en\",\"value\":\"Minami Sara\"}]},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"Sara Minami\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"\\u5357\\u6c99\\u826f\",\"badges\":[]}}}},\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fitem+%3Fprop+%3Fvalue+WHERE+%7B%0A++VALUES+%3Fitem+%7B+wd%3AQ38277253+%7D%0A++VALUES+%3Fprop+%7B+wdt%3AP31+wdt%3AP106+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP800+%7D%0A++%3Fitem+%3Fprop+%3Fvalue+.%0A%7D",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "4",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:14 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"3634670022\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "22",
+          "x-request-id": "dbff526c-8627-41db-83ca-661f1a95e712",
+          "x-served-by": "wdqs1019"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"prop\", \"value\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q38277253\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q5\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q38277253\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q33999\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q38277253\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P106\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q3357567\"\n      }\n    } ]\n  }\n}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fwork+%3Fprop+%3Flinks+%3FjaLabel+%3FenLabel+WHERE+%7B%0A++VALUES+%3Fprop+%7B+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP161+%7D%0A++%3Fwork+%3Fprop+wd%3AQ38277253+.%0A++%3Fwork+wikibase%3Asitelinks+%3Flinks+.%0A++OPTIONAL+%7B+%3Fwork+rdfs%3Alabel+%3FjaLabel+.+FILTER%28LANG%28%3FjaLabel%29+%3D+%22ja%22%29+%7D%0A++OPTIONAL+%7B+%3Fwork+rdfs%3Alabel+%3FenLabel+.+FILTER%28LANG%28%3FenLabel%29+%3D+%22en%22%29+%7D%0A%7D%0AORDER+BY+DESC%28%3Flinks%29+%3Fwork%0ALIMIT+120",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "3",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:15 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"883502521\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "5",
+          "x-request-id": "8f2ad318-76fa-4e91-90a7-dbad968c5e83",
+          "x-served-by": "wdqs1019"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"work\", \"prop\", \"links\", \"jaLabel\", \"enLabel\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q81412942\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"The 13 Lords of the Shogun\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"鎌倉殿の13人\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"8\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q136483576\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Echoes of Motherhood\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"恒星の向こう側\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"3\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q137161909\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"MAG MAG\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"禍禍女\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q61096528\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Dear Etranger\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"幼な子われらに生まれ\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"2\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q109603243\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Infinite Foundation\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"無限ファンデーション\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q130843671\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Nevertheless : The Shapes of Love\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"わかっていても the shapes of love\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q141609275\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Magical Secret Tour\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"マジカル・シークレット・ツアー\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"1\"\n      }\n    }, {\n      \"work\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q116982216\"\n      },\n      \"enLabel\" : {\n        \"xml:lang\" : \"en\",\n        \"type\" : \"literal\",\n        \"value\" : \"Kimi ni Todoke\"\n      },\n      \"jaLabel\" : {\n        \"xml:lang\" : \"ja\",\n        \"type\" : \"literal\",\n        \"value\" : \"君に届け\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P161\"\n      },\n      \"links\" : {\n        \"datatype\" : \"http://www.w3.org/2001/XMLSchema#integer\",\n        \"type\" : \"literal\",\n        \"value\" : \"0\"\n      }\n    } ]\n  }\n}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q81412942%7CQ136483576&props=labels%7Cdescriptions%7Caliases%7Csitelinks&languages=ja%7Cen&sitefilter=jawiki%7Cenwiki",
+        "headers": {
+          "accept": "application/json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "age": "0",
+          "cache-control": "private, must-revalidate, max-age=0",
+          "content-disposition": "inline; filename=api-result.json",
+          "content-security-policy": "default-src 'self'; script-src 'none'; object-src 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:16 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "mw-api-ext.eqiad.main-5568b69db8-975d4",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"3306566889\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept-Encoding,X-Subdomain,Treat-as-Untrusted,X-Forwarded-Proto,Cookie,Authorization,User-Agent",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "44dc45dc-2a5f-4ac3-a339-76394c482c8e"
+        },
+        "body": "{\"entities\":{\"Q81412942\":{\"type\":\"item\",\"id\":\"Q81412942\",\"labels\":{\"ja\":{\"language\":\"ja\",\"value\":\"\\u938c\\u5009\\u6bbf\\u306e13\\u4eba\"},\"en\":{\"language\":\"en\",\"value\":\"The 13 Lords of the Shogun\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"2022 Japanese television series\"},\"ja\":{\"language\":\"ja\",\"value\":\"2022\\u5e74NHK\\u5927\\u6cb3\\u30c9\\u30e9\\u30de\\u7b2c61\\u4f5c\"}},\"aliases\":{\"ja\":[{\"language\":\"ja\",\"value\":\"THE 13 LORDS OF THE SHOGUN\"}],\"en\":[{\"language\":\"en\",\"value\":\"THE 13 LORDS OF THE SHOGUN\"}]},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"The 13 Lords of the Shogun\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"\\u938c\\u5009\\u6bbf\\u306e13\\u4eba\",\"badges\":[]}}},\"Q136483576\":{\"type\":\"item\",\"id\":\"Q136483576\",\"labels\":{\"en\":{\"language\":\"en\",\"value\":\"Echoes of Motherhood\"},\"ja\":{\"language\":\"ja\",\"value\":\"\\u6052\\u661f\\u306e\\u5411\\u3053\\u3046\\u5074\"}},\"descriptions\":{\"en\":{\"language\":\"en\",\"value\":\"2025 film directed by Ry\\u016btar\\u014d Nakagawa\"}},\"aliases\":{\"en\":[{\"language\":\"en\",\"value\":\"Kosei no Mukogawa\"}]},\"sitelinks\":{\"enwiki\":{\"site\":\"enwiki\",\"title\":\"Echoes of Motherhood\",\"badges\":[]},\"jawiki\":{\"site\":\"jawiki\",\"title\":\"\\u6052\\u661f\\u306e\\u5411\\u3053\\u3046\\u5074\",\"badges\":[]}}}},\"success\":1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://query.wikidata.org/sparql?format=json&query=SELECT+%3Fitem+%3Fprop+%3Fvalue+WHERE+%7B%0A++VALUES+%3Fitem+%7B+wd%3AQ81412942+wd%3AQ136483576+%7D%0A++VALUES+%3Fprop+%7B+wdt%3AP31+wdt%3AP106+wdt%3AP50+wdt%3AP676+wdt%3AP86+wdt%3AP175+wdt%3AP57+wdt%3AP800+%7D%0A++%3Fitem+%3Fprop+%3Fvalue+.%0A%7D",
+        "headers": {
+          "accept": "application/sparql-results+json",
+          "user-agent": "tunagaru/0.1 (personal, non-commercial)"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-headers": "accept, content-type, content-length, user-agent, api-user-agent",
+          "access-control-allow-origin": "*",
+          "age": "1",
+          "cache-control": "public, max-age=300",
+          "content-type": "application/sparql-results+json;charset=utf-8",
+          "date": "Sun, 29 Nov 2026 10:12:17 GMT",
+          "nel": "{ \"report_to\": \"wm_nel\", \"max_age\": 604800, \"failure_fraction\": 0.05, \"success_fraction\": 0.0}",
+          "report-to": "{ \"group\": \"wm_nel\", \"max_age\": 604800, \"endpoints\": [{ \"url\": \"https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0\" }] }",
+          "server": "nginx/1.22.1",
+          "server-timing": "cache;desc=\"pass\", host;desc=\"cp5025\",co_id;desc=\"2172867258\"",
+          "strict-transport-security": "max-age=106384710; includeSubDomains; preload",
+          "vary": "Accept, Accept-Encoding",
+          "x-cache": "cp5025 miss, cp5025 pass",
+          "x-cache-status": "pass",
+          "x-client-ip": "124.36.80.99",
+          "x-first-solution-millis": "3",
+          "x-request-id": "c7caf4c0-7013-4320-b72c-a48f356aa3be",
+          "x-served-by": "wdqs1017"
+        },
+        "body": "{\n  \"head\" : {\n    \"vars\" : [ \"item\", \"prop\", \"value\" ]\n  },\n  \"results\" : {\n    \"bindings\" : [ {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q81412942\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q5398426\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q81412942\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P50\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q616943\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q81412942\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P86\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q47470320\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q136483576\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P31\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q11424\"\n      }\n    }, {\n      \"item\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q136483576\"\n      },\n      \"prop\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/prop/direct/P57\"\n      },\n      \"value\" : {\n        \"type\" : \"uri\",\n        \"value\" : \"http://www.wikidata.org/entity/Q27150917\"\n      }\n    } ]\n  }\n}"
+      }
+    }
+  ]
+}
