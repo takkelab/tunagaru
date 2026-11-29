@@ -1,0 +1,20 @@
+// Repo ポートの実装（SQLite）。テーブルごとの repo をまとめ、トランザクションを足す
+import type { Repo } from "../../app/ports/repo.ts";
+import type { Db } from "./open.ts";
+import { edgeRepo } from "./repo-edges.ts";
+import { entityRepo, sourceDocRepo, workRepo } from "./repo-entities.ts";
+import { queryRepo } from "./repo-queries.ts";
+
+export function sqliteRepo(db: Db): Repo {
+  return {
+    ...entityRepo(db),
+    ...workRepo(db),
+    ...sourceDocRepo(db),
+    ...edgeRepo(db),
+    ...queryRepo(db),
+    // better-sqlite3 のトランザクションは入れ子にできる（内側は SAVEPOINT になる）
+    transaction: (fn) => db.$client.transaction(fn)(),
+  };
+}
+
+export { DEFAULT_DB_PATH, migrateDb, openDb, openMigratedDb } from "./open.ts";

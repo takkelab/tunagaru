@@ -1,3 +1,5 @@
 allowBuilds:
   lefthook: true
   "@biomejs/biome": true
+  # drizzle-kit が使う。本体は optionalDependencies のバイナリで動き、postinstall は確認だけなので実行しない
+  esbuild: false
