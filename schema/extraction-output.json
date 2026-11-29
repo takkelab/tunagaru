@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject_name": {
+            "type": "string",
+            "description": "語っている人の名前"
+          },
+          "object_name": {
+            "type": "string",
+            "description": "好きだと語られた作り手の名前"
+          },
+          "polarity": {
+            "type": "string",
+            "enum": [
+              "likes",
+              "influenced_by",
+              "past_like",
+              "dislikes",
+              "denies_influence"
+            ]
+          },
+          "attribution": {
+            "type": "string",
+            "enum": [
+              "self",
+              "third_party"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "description": "本文からそのまま写した部分（200字以内）"
+          },
+          "work_title": {
+            "description": "作品の題名。なければ null",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "translation": {
+            "description": "quote が日本語以外なら日本語訳。日本語なら null",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "subject_name",
+          "object_name",
+          "polarity",
+          "attribution",
+          "quote",
+          "work_title",
+          "translation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "statements"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`pnpm cli extract --dry-run > 該当する段落がなければ、0円と表示する 1`] = `
+"抽出の見積もり（--dry-run: LLMは呼びません）
+出典: paste none.txt
+取材対象: （指定なし）
+モデル: claude-haiku-5-5（prompt_version f0c50e36d40f）
+段落: 2 → 0（事前フィルタ後）
+本文のトークン数: 16 → 0（事前フィルタで 100% 減）
+該当する段落がないため、LLMを呼びません。見積もり: 0円"
+`;
+
+exports[`pnpm cli extract --dry-run > 貼り付けの本文から、フィルタ前後のトークン数と見積もり額（円）を表示する 1`] = `
+"抽出の見積もり（--dry-run: LLMは呼びません）
+出典: paste test/fixtures/texts/synthetic-article.txt
+取材対象: 青井
+モデル: claude-haiku-5-5（prompt_version f0c50e36d40f）
+段落: 15 → 4（事前フィルタ後）
+本文のトークン数: 528 → 144（事前フィルタで 73% 減）
+送るトークン数: 1,165（システムプロンプトを含む）
+出力の上限: 4,096 トークン
+見積もり: 0.32円（1ドル150円。出力が上限まで出た場合）"
+`;

@@ -24,7 +24,7 @@
     "eval": "node tools/scripts/stub.mjs eval 9",
     "metrics": "node tools/metrics/metrics.mjs",
     "dev": "node tools/scripts/stub.mjs dev 6",
-    "cli": "node tools/scripts/stub.mjs cli 3",
+    "cli": "node src/cli/main.ts",
     "db:migrate": "node tools/scripts/stub.mjs db:migrate 4",
     "db:seed:fixture": "node tools/scripts/stub.mjs db:seed:fixture 7",
     "seed:wikidata": "node tools/scripts/stub.mjs seed:wikidata 10",

@@ -6,7 +6,7 @@ describe("shared/contract", () => {
     expect(LAYER).toBe("shared/contract");
   });
 
-  it("最初はスキーマが空", () => {
-    expect(Object.keys(schemas)).toEqual([]);
+  it("登録したスキーマの一覧", () => {
+    expect(Object.keys(schemas)).toEqual(["extraction-output"]);
   });
 });

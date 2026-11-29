@@ -1,4 +1,4 @@
-// Anthropic アダプタのテスト。cassette は手で書いた応答（synthetic）。実APIでの確認はステップ3で行う
+// Anthropic アダプタのテスト。cassette は手で書いた応答（synthetic）。実APIでの確認は test/live/extract.live.test.ts で行う
 import { describe, expect, it } from "vitest";
 import {
   SYNTHETIC_NAME,

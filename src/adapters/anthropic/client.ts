@@ -1,5 +1,6 @@
 // LlmClient ポートの実装。構造化出力（output_config.format）で1回呼び、トークン数から費用を出す薄いラッパー
 import Anthropic from "@anthropic-ai/sdk";
+import { transformJSONSchema } from "@anthropic-ai/sdk/lib/transform-json-schema";
 import type { FetchLike } from "../../app/ports/fetch.ts";
 import type { LlmClient, StructuredRequest, StructuredResult } from "../../app/ports/llm.ts";
 import { costUsd, type ModelPrice, type TokenUsage } from "../../domain/cost.ts";
@@ -33,7 +34,10 @@ export class AnthropicLlmClient implements LlmClient {
       max_tokens: request.maxTokens,
       system: request.system,
       messages: [{ role: "user", content: request.user }],
-      output_config: { format: { type: "json_schema", schema: request.schema } },
+      // SDK の zodOutputFormat と同じ変換をかける（API が受け付けない書き方を直す）
+      output_config: {
+        format: { type: "json_schema", schema: transformJSONSchema(request.schema) },
+      },
     });
     const usage: TokenUsage = {
       inputTokens: res.usage.input_tokens,

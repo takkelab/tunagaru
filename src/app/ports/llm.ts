@@ -24,3 +24,9 @@ export interface LlmClient {
   /** 入力のトークン数（見積もり用。課金されない） */
   countTokens(request: Pick<StructuredRequest, "model" | "system" | "user">): Promise<number>;
 }
+
+/** 構造化出力の形。JSON Schema と検証は shared/contract で作り、composition root から渡す（app は zod を使えないため） */
+export type OutputFormat<T> = {
+  jsonSchema: Record<string, unknown>;
+  parse(value: unknown): { ok: true; value: T } | { ok: false; error: string };
+};
