@@ -1,5 +1,10 @@
-// 事前フィルタ（docs/spec/data.md#事前フィルタ）。LLMに送る前に、語を含む段落と、その前後1段落だけを抜き出す。
+// 事前フィルタ（docs/spec/data.md#事前フィルタ、ADR 0027）。
+// 2万トークン以下の本文は丸ごと送る。それを超える本文にだけ、語を含む段落と、その前後1段落を抜き出す。
 // 文字起こし（前後60秒）はステップ12で足す。
+import { estimateTokens } from "./tokens.ts";
+
+/** この見積もりトークン数以下の本文は、事前フィルタをかけずに丸ごと送る */
+export const FULL_TEXT_MAX_TOKENS = 20_000;
 
 export const PREFILTER_KEYWORDS_JA = [
   "影響",
@@ -42,11 +47,13 @@ export const PREFILTER_CONTEXT_PARAGRAPHS = 1;
 export type Paragraph = { start: number; end: number };
 
 export type PrefilterResult = {
+  /** full: 丸ごと送る。filtered: 事前フィルタをかけた */
+  mode: "full" | "filtered";
   /** 本文の全段落 */
   paragraphs: Paragraph[];
   /** 残した段落（本文の順） */
   kept: Paragraph[];
-  /** LLMに送る抜粋。間を飛ばしたところには「…」の行を入れる */
+  /** LLMに送る本文。filtered では、間を飛ばしたところに「…」の行を入れる */
   excerpt: string;
 };
 
@@ -68,6 +75,14 @@ export function splitParagraphs(body: string): Paragraph[] {
   return paragraphs;
 }
 
+/** LLMに送る本文を選ぶ。短い本文は丸ごと、長い本文は事前フィルタをかける */
+export function selectTextToSend(body: string): PrefilterResult {
+  if (estimateTokens(body) > FULL_TEXT_MAX_TOKENS) return prefilter(body);
+  const paragraphs = splitParagraphs(body);
+  return { mode: "full", paragraphs, kept: paragraphs, excerpt: body.trim() };
+}
+
+/** 語を含む段落と、その前後1段落を抜き出す */
 export function prefilter(body: string): PrefilterResult {
   const paragraphs = splitParagraphs(body);
   const keep = new Set<number>();
@@ -85,6 +100,7 @@ export function prefilter(body: string): PrefilterResult {
     parts.push(body.slice(p.start, p.end));
   });
   return {
+    mode: "filtered",
     paragraphs,
     kept: keptIndexes.map((i) => paragraphs[i] as Paragraph),
     excerpt: parts.join("\n\n"),

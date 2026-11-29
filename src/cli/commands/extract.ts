@@ -5,6 +5,7 @@ import type { PageFetchResult } from "../../app/ports/page-fetcher.ts";
 import {
   type ExtractionSettings,
   type ExtractionSource,
+  FULL_TEXT_MAX_TOKENS,
   planExtraction,
 } from "../../app/usecases/extract.ts";
 
@@ -83,9 +84,20 @@ export async function runExtractCommand(
     `出典: ${parsed.kind} ${parsed.target}${source.source.title ? `（${source.source.title}）` : ""}`,
     `取材対象: ${parsed.subjects.length > 0 ? parsed.subjects.join("、") : "（指定なし）"}`,
     `モデル: ${plan.model}（prompt_version ${plan.promptVersion}）`,
-    `段落: ${plan.prefilter.paragraphs.length} → ${plan.prefilter.kept.length}（事前フィルタ後）`,
-    `本文のトークン数: ${fmt(before)} → ${fmt(after)}（事前フィルタで ${reduction}% 減）`,
   ];
+  if (plan.prefilter.mode === "full") {
+    lines.push(
+      `送り方: 丸ごと（本文が${fmt(FULL_TEXT_MAX_TOKENS)}トークン以下のため）`,
+      `段落: ${plan.prefilter.paragraphs.length}`,
+      `本文のトークン数: ${fmt(before)}`,
+    );
+  } else {
+    lines.push(
+      `送り方: 事前フィルタ（本文が${fmt(FULL_TEXT_MAX_TOKENS)}トークンを超えるため）`,
+      `段落: ${plan.prefilter.paragraphs.length} → ${plan.prefilter.kept.length}（事前フィルタ後）`,
+      `本文のトークン数: ${fmt(before)} → ${fmt(after)}（事前フィルタで ${reduction}% 減）`,
+    );
+  }
   if (plan.request === null) {
     lines.push("該当する段落がないため、LLMを呼びません。見積もり: 0円");
   } else {

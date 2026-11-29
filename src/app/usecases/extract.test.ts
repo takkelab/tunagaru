@@ -78,6 +78,9 @@ const OUTPUT: OutputFormat<ExtractionOutput> = {
       : { ok: false, error: "statements がありません" },
 };
 
+/** 2万トークンを超え、語を1つも含まない本文 */
+const LONG_WITHOUT_KEYWORDS = "天気の話です。\n".repeat(3000);
+
 const paste = (body: string) => ({ kind: "paste" as const, title: null, body });
 
 describe("planExtraction", () => {
@@ -93,11 +96,11 @@ describe("planExtraction", () => {
 });
 
 describe("extractLikes", () => {
-  it("該当する段落がなければ、LLMのポートを呼ばずに抽出0件で終える", async () => {
+  it("2万トークンを超える本文で、該当する段落がなければ、LLMのポートを呼ばずに抽出0件で終える", async () => {
     const llm = fakeLlm({});
     const result = await extractLikes(
       { llm, output: OUTPUT },
-      paste("今日は晴れです。\n明日は雨です。"),
+      paste(LONG_WITHOUT_KEYWORDS),
       [],
       SETTINGS,
     );
@@ -202,5 +205,19 @@ describe("extractLikes", () => {
     if (result.ok) return;
     expect(result.reason).toBe(reason);
     expect(result.run.costUsd).toBe(0.0001);
+  });
+});
+
+describe("送る本文（ADR 0027）", () => {
+  it("2万トークン以下の本文は、語を含まない段落も丸ごと送る", () => {
+    const plan = planExtraction(
+      paste(`${BODY}\n『夜の温室』は何度も読み返しています。`),
+      [],
+      SETTINGS,
+      OUTPUT,
+    );
+    expect(plan.prefilter.mode).toBe("full");
+    expect(plan.request?.user).toContain("『夜の温室』は何度も読み返しています。");
+    expect(plan.request?.user).toContain("森野：天気の話をします。");
   });
 });
