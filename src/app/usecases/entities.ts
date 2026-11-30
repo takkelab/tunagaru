@@ -1,5 +1,7 @@
 // 主体を作る・起点にするユースケース（docs/spec/data.md#名寄せ、docs/spec/screens.md#s1-起点の追加）
+
 import { type EntityKind, entityKindOf } from "../../domain/entity.ts";
+import { notFound } from "../errors.ts";
 import type { Clock } from "../ports/clock.ts";
 import type { IdGenerator } from "../ports/ids.ts";
 import type { AliasInput, EntityRecord, Repo } from "../ports/repo.ts";
@@ -85,6 +87,6 @@ export function removeSeed(deps: Pick<EntityDeps, "repo">, entityId: string): En
 
 export function requireEntity(repo: Repo, entityId: string): EntityRecord {
   const entity = repo.getEntity(entityId);
-  if (!entity) throw new Error(`主体 ${entityId} がありません`);
+  if (!entity) throw notFound(`主体 ${entityId} がありません`);
   return entity;
 }

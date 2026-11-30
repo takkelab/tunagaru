@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edge": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "person",
+                      "group"
+                    ]
+                  },
+                  "displayName": {
+                    "type": "string"
+                  },
+                  "wikidataQid": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "isSeed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "displayName",
+                  "wikidataQid",
+                  "description",
+                  "isSeed"
+                ],
+                "additionalProperties": false
+              },
+              "polarity": {
+                "type": "string",
+                "enum": [
+                  "likes",
+                  "influenced_by",
+                  "past_like",
+                  "dislikes",
+                  "denies_influence"
+                ]
+              },
+              "attribution": {
+                "type": "string",
+                "enum": [
+                  "self",
+                  "third_party"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "subject",
+              "polarity",
+              "attribution"
+            ],
+            "additionalProperties": false
+          },
+          "rawName": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "qid": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "qid",
+                "label",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "candidatesError": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "edge",
+          "rawName",
+          "quote",
+          "candidates",
+          "candidatesError"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nextCursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "items",
+    "nextCursor"
+  ],
+  "additionalProperties": false
+}

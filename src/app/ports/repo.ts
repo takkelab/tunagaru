@@ -8,6 +8,7 @@ import type { QuoteMatch } from "../../domain/quote/locate.ts";
 import type { FoundBy, SourceDocKind } from "../../domain/source-doc.ts";
 import type { Attribution, Polarity } from "../../domain/statement.ts";
 import type { CostRepo, ExtractionRunRepo, JobRepo } from "./jobs.ts";
+import type { SettingRepo } from "./settings.ts";
 
 export type EntityRecord = {
   id: string;
@@ -119,6 +120,8 @@ export interface EntityRepo {
   addAliases(entityId: string, aliases: readonly AliasInput[]): void;
   listAliases(entityId: string): AliasInput[];
   setSeedAt(entityId: string, seedAt: string | null): void;
+  /** 起点（seed_at があり、統合されていない主体）。起点に追加した順 */
+  listSeeds(): EntityRecord[];
 }
 
 export interface WorkRepo {
@@ -128,6 +131,15 @@ export interface WorkRepo {
   insertWork(work: WorkRecord): void;
   /** すでにある組（作品・主体・役割）は足さない */
   addWorkCreators(workId: string, creators: readonly WorkCreatorInput[]): void;
+  listWorkCreators(workId: string): WorkCreatorInput[];
+  /** その作品を挙げた根拠 */
+  listEvidenceByWork(workId: string): EvidenceRecord[];
+  /** 「気になる」を付けた時刻。付いていなければ null */
+  getWorkMark(workId: string): string | null;
+  /** markedAt が null なら外す。すでに付いていれば、付けた時刻は変えない */
+  setWorkMark(workId: string, markedAt: string | null): void;
+  /** 「気になる」を付けた作品。付けた時刻の新しい順 */
+  listMarkedWorks(): { workId: string; markedAt: string }[];
 }
 
 export interface SourceDocRepo {
@@ -157,6 +169,7 @@ export interface EdgeRepo {
   ): void;
   deleteEdge(id: string): void;
   listEvidence(edgeId: string): EvidenceRecord[];
+  getEvidence(id: string): EvidenceRecord | null;
   insertEvidence(evidence: EvidenceRecord): void;
   setEvidenceWork(evidenceId: string, workId: string): void;
   deleteEvidence(evidenceId: string): void;
@@ -179,7 +192,8 @@ export interface Repo
     QueryRepo,
     JobRepo,
     CostRepo,
-    ExtractionRunRepo {
+    ExtractionRunRepo,
+    SettingRepo {
   /** fn の中の書き込みを1つのトランザクションで行う。fn が例外を投げたら巻き戻す */
   transaction<T>(fn: () => T): T;
 }

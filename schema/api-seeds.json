@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "group"
+                ]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "wikidataQid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isSeed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "displayName",
+              "wikidataQid",
+              "description",
+              "isSeed"
+            ],
+            "additionalProperties": false
+          },
+          "likeCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "sourceCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "investigating": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entity",
+          "likeCount",
+          "sourceCount",
+          "investigating"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "seeds"
+  ],
+  "additionalProperties": false
+}

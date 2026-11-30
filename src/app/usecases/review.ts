@@ -1,5 +1,6 @@
 // 線の確認と却下（docs/spec/data.md#却下の維持、docs/spec/screens.md#s5-根拠パネル右ドロワー）
 
+import { conflict, notFound } from "../errors.ts";
 import type { Clock } from "../ports/clock.ts";
 import type { EdgeRecord, Repo } from "../ports/repo.ts";
 
@@ -7,9 +8,9 @@ export type ReviewDeps = { repo: Repo; clock: Clock };
 
 function requireResolvedEdge(repo: Repo, edgeId: string): EdgeRecord & { objectId: string } {
   const edge = repo.getEdge(edgeId);
-  if (!edge) throw new Error(`線 ${edgeId} がありません`);
+  if (!edge) throw notFound(`線 ${edgeId} がありません`);
   if (edge.objectId === null)
-    throw new Error(`線 ${edgeId} は名寄せ待ちです。先に相手を確定してください`);
+    throw conflict(`線 ${edgeId} は名寄せ待ちです。先に相手を確定してください`);
   return { ...edge, objectId: edge.objectId };
 }
 

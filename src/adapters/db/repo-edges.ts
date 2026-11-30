@@ -4,7 +4,7 @@ import type { EdgeRecord, EdgeRepo, EvidenceRecord } from "../../app/ports/repo.
 import type { Db } from "./open.ts";
 import { edge, evidence, rejectionKey } from "./schema.ts";
 
-export function edgeRepo(db: Db): EdgeRepo {
+export function edgeRepo(db: Db): Omit<EdgeRepo, "getEvidence"> {
   return {
     getEdge(id): EdgeRecord | null {
       return db.select().from(edge).where(eq(edge.id, id)).get() ?? null;

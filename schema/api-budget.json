@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "month": {
+      "type": "string"
+    },
+    "limitJpy": {
+      "type": "number"
+    },
+    "settledJpy": {
+      "type": "number"
+    },
+    "reservedJpy": {
+      "type": "number"
+    },
+    "remainingJpy": {
+      "type": "number"
+    },
+    "rate": {
+      "type": "number"
+    },
+    "avgPerJobJpy": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cacheHitRate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "month",
+    "limitJpy",
+    "settledJpy",
+    "reservedJpy",
+    "remainingJpy",
+    "rate",
+    "avgPerJobJpy",
+    "cacheHitRate"
+  ],
+  "additionalProperties": false
+}

@@ -1,7 +1,9 @@
 // 調査ジョブのキュー（SQLite の job テーブルを使った、プロセス内のキュー）。
 // 試作品では、ジョブを1つずつ順に実行する（並行させない。docs/spec/data.md#試作品での扱いステップ5）
+import { AppError, notFound } from "../errors.ts";
 import type { JobRecord } from "../ports/jobs.ts";
 import { type InvestigationDeps, type JobSummary, runInvestigationJob } from "./investigate.ts";
+import type { JobStage } from "./job-result.ts";
 import { type InvestigationSource, toJobSource } from "./sources.ts";
 
 export type SubmitInput = { entityId: string; sources: readonly InvestigationSource[] };
@@ -10,6 +12,7 @@ export class InvestigationQueue {
   readonly #deps: InvestigationDeps;
   #draining: Promise<JobSummary[]> | null = null;
   readonly #results = new Map<string, JobSummary>();
+  readonly #stages = new Map<string, JobStage>();
 
   constructor(deps: InvestigationDeps) {
     this.#deps = deps;
@@ -18,9 +21,8 @@ export class InvestigationQueue {
   /** ジョブを queued で作る。見積もりは実行を始めるときに出し直す */
   submit(input: SubmitInput, estimateUsd = 0): JobRecord {
     const deps = this.#deps;
-    if (!deps.repo.getEntity(input.entityId))
-      throw new Error(`主体 ${input.entityId} がありません`);
-    if (input.sources.length === 0) throw new Error("出典がありません");
+    if (!deps.repo.getEntity(input.entityId)) throw notFound(`主体 ${input.entityId} がありません`);
+    if (input.sources.length === 0) throw new AppError("validation", "出典がありません");
     const now = deps.clock.now().toISOString();
     const job: JobRecord = {
       id: deps.ids.newId("job"),
@@ -29,6 +31,7 @@ export class InvestigationQueue {
       state: "queued",
       estimateUsd,
       error: null,
+      resultJson: null,
       createdAt: now,
       updatedAt: now,
     };
@@ -45,8 +48,11 @@ export class InvestigationQueue {
     const run = async (): Promise<JobSummary[]> => {
       const done: JobSummary[] = [];
       for (let job = this.#deps.repo.nextQueuedJob(); job; job = this.#deps.repo.nextQueuedJob()) {
-        const summary = await runInvestigationJob(this.#deps, job.id);
-        this.#results.set(job.id, summary);
+        const id = job.id;
+        const summary = await runInvestigationJob(this.#deps, id, (stage) =>
+          this.#stages.set(id, stage),
+        ).finally(() => this.#stages.delete(id));
+        this.#results.set(id, summary);
         done.push(summary);
       }
       return done;
@@ -55,6 +61,11 @@ export class InvestigationQueue {
       this.#draining = null;
     });
     return this.#draining;
+  }
+
+  /** 実行中のジョブの段階。実行中でなければ null */
+  stage(jobId: string): JobStage | null {
+    return this.#stages.get(jobId) ?? null;
   }
 
   /** このプロセスで実行したジョブの結果 */

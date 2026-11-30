@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "wikidataQid": {
+          "type": "string",
+          "pattern": "^Q[1-9]\\d*$"
+        }
+      },
+      "required": [
+        "wikidataQid"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "group"
+          ]
+        }
+      },
+      "required": [
+        "displayName",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

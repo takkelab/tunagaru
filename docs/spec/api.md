@@ -22,6 +22,10 @@
 | `conflict`             | 409  | 自分自身への統合、統合済みの人物の再統合など          |
 | `budget_exceeded`      | 402  | 見積もりが予算の残りを超える                          |
 | `upstream_unavailable` | 502  | Wikidata・記事のサイト・Anthropicなどの外部が失敗した |
+| `internal`             | 500  | 想定外の失敗（サーバーの不具合）                      |
+
+- 外部が失敗しても、ローカルDBだけで返せる一覧は返す。重なりの「入口の候補」と名寄せ待ちの候補は空にし、名寄せ待ちには `candidatesError` で理由を出す。
+- 応答の形の正は `src/shared/contract/` で、ここの表は要約。
 
 ## エンドポイント
 
@@ -42,32 +46,41 @@
 | `GET /api/works/:id`                     | 作品の詳細                                               | なし                                                                                                | `Work`（作り手と役割、挙げた起点、外部リンク、気になるかどうか）                               |
 | `PUT /api/works/:id/mark`                | 「気になる」を付ける・外す                               | `{ curious: boolean }`                                                                              | `Work`                                                                                         |
 | `GET /api/works/curious`                 | 気になる作品の一覧                                       | `limit`, `cursor`                                                                                   | `{ works: Work[], nextCursor }`                                                                |
-| `POST /api/investigations`               | 調査ジョブを作る                                         | `{ entityId, sources: Source[], model? }`                                                           | 202 `{ jobId, estimateJpy, remainingJpy }`                                                     |
-| `GET /api/investigations/:id`            | ジョブの状態                                             | なし                                                                                                | `{ state, stage, droppedQuotes, newEdges, newOverlaps, costJpy, error? }`                      |
-| `GET /api/queues/resolution`             | 名寄せ待ちの一覧                                         | `limit`, `cursor`                                                                                   | `{ items: { edge, rawName, candidates }[] }`                                                   |
+| `POST /api/investigations`               | 調査ジョブを作る                                         | `{ entityId, sources: Source[] }`                                                                   | 202 `{ jobId, estimateJpy, remainingJpy }`                                                     |
+| `GET /api/investigations/:id`            | ジョブの状態                                             | なし                                                                                                | `{ state, stage, droppedQuotes, newEdges, newOverlaps, estimateJpy, costJpy, error }`          |
+| `GET /api/queues/resolution`             | 名寄せ待ちの一覧                                         | `limit`, `cursor`                                                                                   | `{ items: { edge, rawName, quote, candidates, candidatesError }[], nextCursor }`               |
 | `POST /api/edges/:id/resolve`            | 名寄せ待ちの相手を確定する                               | `{ entityId, addAlias? }`、`{ createLocal: { displayName, kind } }`、`{ discard: true }` のいずれか | `EdgeDetail`                                                                                   |
 | `POST /api/entities/:id/aliases`         | 別名を追加する（名寄せ待ちのうち一致するものを確定する） | `{ name, lang }`                                                                                    | `{ entity: Entity, resolvedEdges: number }`                                                    |
 | `POST /api/entities/:id/merge`           | `:id` を `into` に統合する（ステップ10）                 | `{ into }`                                                                                          | 統合先の `Entity`                                                                              |
 | `GET /api/budget`                        | 当月の予算                                               | なし                                                                                                | `{ month, limitJpy, settledJpy, reservedJpy, remainingJpy, rate, avgPerJobJpy, cacheHitRate }` |
-| `GET /api/settings`、`PUT /api/settings` | 設定                                                     | `{ model, jpyPerUsd, monthlyLimitJpy, showPastLike, bookLink, musicLink }`                          | 同じ                                                                                           |
+| `GET /api/settings`、`PUT /api/settings` | 設定（PUT は変える項目だけでよい）                       | `{ model, jpyPerUsd, monthlyLimitJpy, showPastLike, bookLink, musicLink, filmLink }`                | 同じ                                                                                           |
 
 `OverlapCard` は次の形。
 
 ```text
 { creator: Entity, seedCount, approvedSeedCount, evidenceCount,
-  rows: [{ seed: Entity, edgeId, status, works: { workId?, title }[], snippet, sourceUrl, startSec? }],
-  entryWorks: Work[] }   // entryWorks は、作品が1つも挙がっていないときの「入口の候補」
+  rows: [{ seed: Entity, edgeId, status, works: { workId?, title }[], snippet, sourceUrl, sourceTitle,
+           startSec?, caution, evidenceCount }],     // caution は「要注意」（あいまい一致・第三者の記述）
+  entryWorks: { wikidataQid, title }[] }   // 作品が1つも挙がっていないときの「入口の候補」（Wikidata の P800。ローカルの作品にはしない）
 ```
+
+- `POST /api/edges/:id/resolve` で `{ discard: true }` のときは、`{ discarded: true, edgeId }` を返す。相手に本人自身を選ぶと `conflict`。
+- `PATCH /api/evidence/:id` の `{ wikidataQid }` は、線の相手がその作品の作り手（映画は監督）のときだけ選べる。そうでなければ `conflict`。
+- 調査のモデルは、`PUT /api/settings` の `model` を使う（ジョブごとには選ばない。ジョブにモデルを記録していないため）。
+- `POST /api/investigations` は、受け付ける前に本文を用意して見積もる。見積もりが残りを超えれば `budget_exceeded`、出典の本文を1つも取れなければ `upstream_unavailable` で、どちらもジョブは作らない。
+- `stage` は実行中だけ `fetch`（本文の取得）・`extract`（抽出）・`resolve`（照合のあとの名寄せと保存）のどれか。`droppedQuotes`・`newEdges`・`newOverlaps` は、終わるまで null。
 
 `Source` は次のいずれか。
 
 ```text
 { kind: "url", url }
 | { kind: "paste", text, label?, url? }
-| { kind: "transcript", videoUrl, text }      // 動画の文字起こし（data: 文字起こし）
+| { kind: "transcript", videoUrl, text }      // 動画の文字起こし（data: 文字起こし）。ステップ12
 | { kind: "search", maxQueries }              // ステップ8
 | { kind: "wikipedia", lang: "ja" | "en" }    // ステップ9
 ```
+
+試作品（ステップ6）で受け付けるのは `url` と `paste` だけ。ほかは `validation` になる。
 
 調査は非同期で行う。webは `GET /api/investigations/:id` を1秒間隔でポーリングする（SSEは使わない。単純さを優先する）。
 
