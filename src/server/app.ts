@@ -2,6 +2,7 @@
 import { Hono } from "hono";
 import { healthResponseSchema } from "../shared/contract/index.ts";
 import { type ServerContext, send } from "./context.ts";
+import { guard } from "./guard.ts";
 import { errorResponse, toErrorResponse } from "./http.ts";
 import { edgeRoutes } from "./routes/edges.ts";
 import { entityRoutes } from "./routes/entities.ts";
@@ -17,6 +18,7 @@ export function createApp(ctx: ServerContext): Hono {
   api.route("/", jobRoutes(ctx));
 
   const app = new Hono();
+  app.use("*", guard(ctx.access));
   app.route("/api", api);
   app.notFound((c) => errorResponse(c, "not_found", `${c.req.method} ${c.req.path} はありません`));
   app.onError((e, c) => toErrorResponse(c, e));

@@ -14,6 +14,7 @@ import { MODEL_PRICES } from "../shared/config/models.ts";
 import { defaultSettings } from "../shared/config/settings.ts";
 import { extractionOutputJsonSchema, parseExtractionOutput } from "../shared/contract/index.ts";
 import { createApp } from "./app.ts";
+import { accessPolicyFor } from "./guard.ts";
 import { DEFAULT_PORT, startServer } from "./serve.ts";
 
 loadDotEnv();
@@ -45,6 +46,7 @@ const app = createApp({
   queue,
   defaults,
   knownModels: Object.keys(MODEL_PRICES),
+  access: accessPolicyFor(DEFAULT_PORT),
   llmReady: () =>
     apiKey ? null : "ANTHROPIC_API_KEY がありません。.env に書いてください（.env.example を参照）",
 });

@@ -9,6 +9,7 @@
           "type": "string",
           "enum": [
             "validation",
+            "forbidden",
             "not_found",
             "conflict",
             "budget_exceeded",

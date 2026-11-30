@@ -33,6 +33,7 @@ export const ARTICLE_B = [
   "灰谷：白石港さんの曲が大好きです。",
 ].join("\n");
 /** まだ調べていない、架空の3つめの記事（POST /api/investigations で使う） */
+export const URL_C = "https://example.com/essay-morino";
 export const ARTICLE_C = ["これは架空のエッセイです。", "森野：白石港さんの曲が好きです。"].join(
   "\n",
 );
@@ -123,7 +124,10 @@ export async function serverFixture(options: { llmReady?: string | null } = {}) 
   const wikidata = switchableWikidata(WIKIDATA);
   const base = testDeps({
     llm: fakeLlm(byArticle),
-    pages: fakePages({ [URL_A]: { title: "架空のインタビュー", text: ARTICLE_A } }),
+    pages: fakePages({
+      [URL_A]: { title: "架空のインタビュー", text: ARTICLE_A },
+      [URL_C]: { title: "架空のエッセイ", text: ARTICLE_C },
+    }),
     wikidata,
   });
   const inv = settingsBacked(
@@ -148,6 +152,8 @@ export async function serverFixture(options: { llmReady?: string | null } = {}) 
     defaults: DEFAULTS,
     knownModels: ["claude-haiku-5-5"],
     llmReady: () => options.llmReady ?? null,
+    // app.request() の URL は http://localhost/...
+    access: { hosts: ["localhost"], origins: ["http://localhost"] },
   };
   const app = createApp(ctx);
   const entity = (qid: string) => {
@@ -155,7 +161,7 @@ export async function serverFixture(options: { llmReady?: string | null } = {}) 
     if (!e) throw new Error(`${qid} がありません`);
     return e;
   };
-  return { app, ctx, inv, wikidata, queue, morino, haitani, entity };
+  return { app, ctx, inv, base, wikidata, queue, morino, haitani, entity };
 }
 
 export type Reply = { status: number; json: unknown };
