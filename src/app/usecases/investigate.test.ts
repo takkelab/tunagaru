@@ -6,6 +6,7 @@ import {
   fakeLlm,
   fakePages,
   fakeWikidata,
+  MUSICIAN,
   NOVELIST,
   type TestDeps,
   testDeps,
@@ -31,29 +32,40 @@ const ARTICLE_B = [
   "灰谷：黒田トオルさんの作品は、どうも苦手なんです。",
 ].join("\n");
 
+/** 架空の対談。森野と灰谷のほかに、聞き手も「好き」を語っている */
+const DIALOGUE = [
+  "これは架空の鼎談です。",
+  "森野：高校生のころ、川辺みどりさんの『夜の温室』を読んで、いちばん好きな小説になりました。",
+  "灰谷：川辺みどりさんの本は、昔からずっと好きで読んでいます。",
+  "聞き手：わたしも、白石港さんの曲が大好きです。",
+].join("\n");
+
+/** 話者の印（「森野：」など）→ その話者の発言（LLM は記事の全員の発言を返す） */
 const QUOTES: Record<string, ExtractedStatement[]> = {
-  森野: [
+  "森野：": [
     st(
+      "森野しずく",
       "川辺みどり",
       "川辺みどりさんの『夜の温室』を読んで、いちばん好きな小説になりました",
       "夜の温室",
     ),
-    st("黒田トオル", "黒田トオルさんの小説は、正直に言うと苦手です", null, "dislikes"),
-    st("黒田トオル", "黒田トオルさんの影響は受けていません", null, "denies_influence"),
+    st("森野", "黒田トオル", "黒田トオルさんの小説は、正直に言うと苦手です", null, "dislikes"),
+    st("森野さん", "黒田トオル", "黒田トオルさんの影響は受けていません", null, "denies_influence"),
   ],
-  灰谷: [
-    st("川辺みどり", "川辺みどりさんの本は、昔からずっと好きで読んでいます", null),
-    st("黒田トオル", "黒田トオルさんの作品は、どうも苦手なんです", null, "dislikes"),
+  "灰谷：": [
+    st("灰谷", "川辺みどり", "川辺みどりさんの本は、昔からずっと好きで読んでいます", null),
+    st("灰谷ルカ", "黒田トオル", "黒田トオルさんの作品は、どうも苦手なんです", null, "dislikes"),
   ],
+  "聞き手：": [st("聞き手", "白石港", "白石港さんの曲が大好きです", null)],
 };
 
 function st(
+  subject: string,
   object: string,
   quote: string,
   work: string | null,
   polarity: ExtractedStatement["polarity"] = "likes",
 ): ExtractedStatement {
-  const subject = "（架空の起点）";
   return {
     subject_name: subject,
     object_name: object,
@@ -65,16 +77,17 @@ function st(
   };
 }
 
-/** 本文の話者（森野・灰谷）で応答を選ぶ */
+/** 本文に出てくる話者の発言を、すべて返す */
 const byArticle = (request: StructuredRequest) =>
-  (request.user.includes("森野：") ? QUOTES.森野 : QUOTES.灰谷) ?? [];
+  Object.entries(QUOTES).flatMap(([mark, quotes]) => (request.user.includes(mark) ? quotes : []));
 
 const WIKIDATA = fakeWikidata(
   [
     wd("Q900010", "川辺みどり", { occupations: [NOVELIST] }),
     wd("Q900011", "黒田トオル", { occupations: [NOVELIST] }),
+    wd("Q900012", "白石港", { occupations: [MUSICIAN] }),
   ],
-  { 川辺みどり: ["Q900010"], 黒田トオル: ["Q900011"] },
+  { 川辺みどり: ["Q900010"], 黒田トオル: ["Q900011"], 白石港: ["Q900012"] },
 );
 
 function setup(parts: Parameters<typeof testDeps>[0] = {}) {
@@ -245,6 +258,41 @@ describe("調査パイプライン", () => {
     expect(summary.state).toBe("failed");
     expect(summary.sources.map((s) => s.kind)).toEqual(["failed", "extracted"]);
     expect(summary.error).toContain("https://example.com/missing: 記事を取れませんでした");
+  });
+
+  it("対談では、調べた起点の発言だけを保存し、相手と聞き手の「好き」は混ぜない", async () => {
+    const { deps, morino, haitani, queue } = setup();
+    const first = await investigate(deps, queue, morino.id, [
+      { kind: "paste", text: DIALOGUE, label: "架空の鼎談" },
+    ]);
+    expect(first.summary.sources[0]).toMatchObject({
+      kind: "extracted",
+      recorded: 1,
+      otherSpeakers: 2,
+    });
+    // 森野だけを調べた時点では、灰谷と聞き手の「好き」は線にならず、重なりもできない
+    expect(getShelf(deps.repo, morino.id, OPTIONS).map((e) => e.creatorName)).toEqual([
+      "川辺みどり",
+    ]);
+    expect(getShelf(deps.repo, haitani.id, OPTIONS)).toEqual([]);
+    expect(listOverlaps(deps.repo, OPTIONS)).toEqual([]);
+    expect(deps.repo.findEntityByQid("Q900012")).toBeNull();
+
+    // 同じ記事で灰谷を調べると、キャッシュの出力を灰谷の発言に絞り直す（LLM は呼ばない）
+    const second = await investigate(deps, queue, haitani.id, [
+      { kind: "paste", text: DIALOGUE, label: "架空の鼎談" },
+    ]);
+    expect(deps.llm.calls).toHaveLength(1);
+    expect(second.summary.sources[0]).toMatchObject({
+      kind: "cached",
+      recorded: 1,
+      otherSpeakers: 2,
+    });
+    const [overlap] = listOverlaps(deps.repo, OPTIONS);
+    expect(overlap?.seeds.map((s) => [s.seedName, s.evidence.map((e) => e.quote)])).toEqual([
+      ["森野しずく", ["川辺みどりさんの『夜の温室』を読んで、いちばん好きな小説になりました"]],
+      ["灰谷ルカ", ["川辺みどりさんの本は、昔からずっと好きで読んでいます"]],
+    ]);
   });
 
   it("受け入れテスト（架空のデータ）: 2人の起点に1つずつ記事を入れると、架空の作家が2人の重なりとして出る", async () => {

@@ -12,6 +12,7 @@ import type { InvestigationDeps } from "../usecases/investigate.ts";
 import { type MemoryRepo, memoryRepo } from "./memory-repo.ts";
 
 export const NOVELIST = "Q6625963";
+export const MUSICIAN = "Q639669";
 export const HUMAN = "Q5";
 
 export function wd(

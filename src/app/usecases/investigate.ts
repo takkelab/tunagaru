@@ -11,12 +11,11 @@ import {
   type ExtractionPlan,
   type ExtractionSettings,
   extractLikes,
-  type LocatedStatements,
   locateStatements,
   planExtraction,
 } from "./extract.ts";
 import { subjectNamesOf } from "./people.ts";
-import { recordStatement } from "./record-statement.ts";
+import { recordLocated, type SourceOutcome, type Speaker } from "./record-located.ts";
 import type { ResolutionDeps } from "./resolve-entity.ts";
 import {
   describeSource,
@@ -99,17 +98,7 @@ export function totalEstimateUsd(planned: readonly PlannedSource[]): number {
   return planned.reduce((n, p) => n + (p.ok ? p.estimateUsd : 0), 0);
 }
 
-export type SourceOutcome = {
-  label: string;
-  /** cached: キャッシュを再利用した。extracted: LLMを呼んだ。skipped: 該当する段落がなく呼ばなかった */
-  kind: "cached" | "extracted" | "skipped" | "failed";
-  costUsd: number;
-  recorded: number;
-  pending: number;
-  duplicates: number;
-  dropped: number;
-  message: string | null;
-};
+export type { SourceOutcome };
 
 export type JobSummary = {
   jobId: string;
@@ -146,6 +135,11 @@ export async function runInvestigationJob(
     const subject = deps.repo.getEntity(job.entityId);
     if (!subject) return finish("failed", `主体 ${job.entityId} がありません`);
     const names = subjectNamesOf(deps, subject.id, subject.displayName);
+    // 発言者の判定には、プロンプトに入れる分に限らず、すべての別名を使う
+    const speakerNames = [
+      subject.displayName,
+      ...deps.repo.listAliases(subject.id).map((a) => a.name),
+    ];
     const sources = JSON.parse(job.sourcesJson) as JobSource[];
     const planned = await planSources(deps, names, sources);
     summary.estimateUsd = totalEstimateUsd(planned);
@@ -168,7 +162,7 @@ export async function runInvestigationJob(
       // 1つの出典で例外が出ても、ほかの出典は続ける（それまでの実費は runSource の中で記録済み）
       let outcome: SourceOutcome;
       try {
-        outcome = await runSource(deps, job, { id: subject.id, names }, p);
+        outcome = await runSource(deps, job, { id: subject.id, names, speakerNames }, p);
       } catch (e) {
         outcome = { ...emptyOutcome(p.label, "failed"), message: errorMessage(e) };
       }
@@ -193,6 +187,7 @@ function emptyOutcome(label: string, kind: SourceOutcome["kind"]): SourceOutcome
     pending: 0,
     duplicates: 0,
     dropped: 0,
+    otherSpeakers: 0,
     message: null,
   };
 }
@@ -200,18 +195,24 @@ function emptyOutcome(label: string, kind: SourceOutcome["kind"]): SourceOutcome
 async function runSource(
   deps: InvestigationDeps,
   job: JobRecord,
-  subject: { id: string; names: string[] },
+  subject: Speaker & { names: string[] },
   p: PlannedSource,
 ): Promise<SourceOutcome> {
   if (!p.ok) return { ...emptyOutcome(p.label, "failed"), message: p.message };
-  const subjectId = subject.id;
   const doc = persistSource(deps, p.source);
 
   // 同じジョブの前の出典と同じ本文なら、見積もりのあとにキャッシュができている
   const cached = p.cached ?? cachedOutput(deps, p.source.contentHash);
   if (cached) {
     const located = locateStatements(p.source.body, cached.statements);
-    return record(deps, subjectId, doc.id, p.source.lang, located, emptyOutcome(p.label, "cached"));
+    return recordLocated(
+      deps,
+      subject,
+      doc.id,
+      p.source.lang,
+      located,
+      emptyOutcome(p.label, "cached"),
+    );
   }
 
   const result = await extractLikes(
@@ -259,26 +260,7 @@ async function runSource(
   const base = { ...emptyOutcome(p.label, "extracted"), costUsd: run.costUsd };
   if (!result.ok)
     return { ...base, kind: "failed", message: `${result.reason}: ${result.message}` };
-  return record(deps, subjectId, doc.id, p.source.lang, result, base);
-}
-
-async function record(
-  deps: InvestigationDeps,
-  subjectId: string,
-  sourceDocId: string,
-  lang: string,
-  located: LocatedStatements,
-  outcome: SourceOutcome,
-): Promise<SourceOutcome> {
-  const out = { ...outcome, dropped: located.dropped.length };
-  for (const statement of located.located) {
-    const r = await recordStatement(deps, { subjectId, sourceDocId, statement, lang });
-    if (r.kind === "skipped_self") continue;
-    if (r.duplicate) out.duplicates++;
-    else if (r.kind === "pending") out.pending++;
-    else out.recorded++;
-  }
-  return out;
+  return recordLocated(deps, subject, doc.id, p.source.lang, result, base);
 }
 
 const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
