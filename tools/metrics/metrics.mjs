@@ -71,13 +71,31 @@ function agentsNotes() {
     );
 }
 
+/** 当月の費用（円）。DB がなければ null（pnpm cli budget --json を使う。DB を開けるのは src/adapters/db だけのため） */
+function monthlyCost() {
+  if (!existsSync(join(REPO_ROOT, "data", "tunagaru.db"))) return null;
+  const r = runNodeBin(join(REPO_ROOT, "src", "cli", "main.ts"), ["budget", "--json"], {
+    cwd: REPO_ROOT,
+  });
+  try {
+    const s = JSON.parse(r.stdout.trim().split(/\r?\n/).at(-1));
+    return {
+      month: s.month,
+      settledYen: Math.round(s.settledYen * 100) / 100,
+      limitYen: s.limitYen,
+    };
+  } catch {
+    return null;
+  }
+}
+
 const cov = coverage();
 const metrics = {
   coverage: cov,
   longestFiles: longestFiles(),
   dependencyViolations: dependencyViolations(),
   agentsMdBullets: agentsNotes(),
-  cost: null,
+  cost: monthlyCost(),
   eval: null,
 };
 mkdirSync(join(REPO_ROOT, "metrics"), { recursive: true });
@@ -96,7 +114,13 @@ const rows = [
     "300行以下",
   ],
   ["AGENTS.md の箇条書き", `${metrics.agentsMdBullets} 件`, "増えたら lint・テスト化を検討"],
-  ["当月の費用", "未計測（ステップ5）", "500円以下"],
+  [
+    "当月の費用",
+    metrics.cost
+      ? `${metrics.cost.settledYen}円（${metrics.cost.month}）`
+      : "未計測（DB がありません）",
+    `${metrics.cost?.limitYen ?? 500}円以下`,
+  ],
   ["最新の評価", "未計測（ステップ9）", "適合率は基準値 −3pt まで"],
 ];
 console.log("| 指標 | 値 | 目安 |\n|---|---|---|");

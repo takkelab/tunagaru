@@ -109,6 +109,7 @@ describe("extractLikes", () => {
       ok: true,
       plan: expect.objectContaining({ request: null, estimateUsd: 0, promptTokens: 0 }),
       run: null,
+      statements: [],
       located: [],
       dropped: [],
       fuzzyMatchCount: 0,
