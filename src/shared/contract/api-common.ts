@@ -7,6 +7,7 @@ import { ATTRIBUTIONS, POLARITIES } from "../../domain/statement.ts";
 
 export const API_ERROR_CODES = [
   "validation",
+  "forbidden",
   "not_found",
   "conflict",
   "budget_exceeded",
@@ -18,6 +19,7 @@ export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 /** エラーコードと HTTP の状態 */
 export const ERROR_STATUS = {
   validation: 400,
+  forbidden: 403,
   not_found: 404,
   conflict: 409,
   budget_exceeded: 402,

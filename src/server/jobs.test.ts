@@ -7,7 +7,7 @@ import {
   seedsResponseSchema,
   settingsSchema,
 } from "../shared/contract/index.ts";
-import { ARTICLE_C, call, serverFixture, shaped } from "./__tests__/fixture.ts";
+import { ARTICLE_C, call, serverFixture, shaped, URL_C } from "./__tests__/fixture.ts";
 
 const PASTE_C = { kind: "paste", text: ARTICLE_C, label: "架空のエッセイ" };
 
@@ -84,6 +84,37 @@ describe("POST・GET /api/investigations", () => {
       await call(fx.app, "GET", `/api/investigations/${created.jobId}`),
     );
     expect([done.state, done.stage]).toEqual(["done", null]);
+  });
+});
+
+describe("記事の取得", () => {
+  it("見積もりで取った記事を、ジョブの実行で取り直さない", async () => {
+    const fx = await serverFixture();
+    const created = shaped(
+      investigationCreatedSchema,
+      await call(fx.app, "POST", "/api/investigations", {
+        entityId: fx.morino.id,
+        sources: [{ kind: "url", url: URL_C }],
+      }),
+      202,
+    );
+    await fx.queue.drain();
+    const done = shaped(
+      investigationStatusSchema,
+      await call(fx.app, "GET", `/api/investigations/${created.jobId}`),
+    );
+    expect([done.state, done.newEdges]).toEqual(["done", { unverified: 1, pending: 0 }]);
+    expect(fx.base.pages.calls.filter((u) => u === URL_C)).toEqual([URL_C]);
+  });
+
+  it("予算を超えて受け付けなかった調査では、本文を保存しない", async () => {
+    const fx = await serverFixture();
+    await call(fx.app, "PUT", "/api/settings", { monthlyLimitJpy: 0.01 });
+    await call(fx.app, "POST", "/api/investigations", {
+      entityId: fx.morino.id,
+      sources: [{ kind: "url", url: URL_C }],
+    });
+    expect(fx.inv.repo.findLatestSourceDocByUrl(URL_C)).toBeNull();
   });
 });
 

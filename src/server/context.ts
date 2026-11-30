@@ -4,6 +4,7 @@ import type { z } from "zod";
 import type { InvestigationDeps } from "../app/usecases/investigate.ts";
 import type { InvestigationQueue } from "../app/usecases/job-queue.ts";
 import { type AppSettings, loadSettings } from "../app/usecases/settings.ts";
+import type { AccessPolicy } from "./guard.ts";
 
 export type ServerContext = {
   /** モデルと予算は、今の設定から読む（settingsBacked） */
@@ -14,6 +15,8 @@ export type ServerContext = {
   knownModels: readonly string[];
   /** LLM を呼べるか。呼べなければ理由（API キーがないなど） */
   llmReady(): string | null;
+  /** 受け付ける Host と Origin（guard.ts） */
+  access: AccessPolicy;
 };
 
 export const currentSettings = (ctx: ServerContext): AppSettings =>

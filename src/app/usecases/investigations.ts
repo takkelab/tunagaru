@@ -7,7 +7,7 @@ import { type InvestigationDeps, planSources, totalEstimateUsd } from "./investi
 import type { InvestigationQueue } from "./job-queue.ts";
 import { type JobStage, parseJobResult } from "./job-result.ts";
 import { subjectNamesOf } from "./people.ts";
-import type { InvestigationSource } from "./sources.ts";
+import { type InvestigationSource, persistSource } from "./sources.ts";
 import { canonicalEntity, type EntitySummary, summaryOf } from "./views.ts";
 
 export type StartedInvestigation = { jobId: string; estimateJpy: number; remainingJpy: number };
@@ -35,6 +35,11 @@ export async function startInvestigation(
       `今月の残額は${budget.remainingYen.toFixed(2)}円です（見積もり${estimateJpy.toFixed(2)}円）`,
     );
   }
+  // 見積もりのために取った本文を保存しておく。ジョブはこれをキャッシュとして読み、記事を取り直さない
+  // （相手のサイトに2回アクセスしない。見積もりと実行で本文がずれない）
+  deps.repo.transaction(() => {
+    for (const p of planned) if (p.ok && p.source.kind === "url") persistSource(deps, p.source);
+  });
   const job = queue.submit({ entityId: entity.id, sources: input.sources }, estimateUsd);
   // 裏で実行する。失敗はジョブの状態に記録されるので、ここでは待たない
   queue.drain().catch(() => {});
