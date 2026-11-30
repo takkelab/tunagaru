@@ -50,7 +50,7 @@ function setup() {
     pages: fakePages({ [URL_A]: { title: "架空のインタビュー", text: ARTICLE_A } }),
     llm: fakeLlm((req) => [
       {
-        subject_name: "（架空）",
+        subject_name: req.user.includes("森野") ? "森野" : "灰谷",
         object_name: "川辺みどり",
         polarity: "likes",
         attribution: "self",

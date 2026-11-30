@@ -25,7 +25,7 @@ function setup() {
   const base = testDeps({
     llm: fakeLlm((req) => [
       {
-        subject_name: "（架空）",
+        subject_name: req.user.includes("森野") ? "森野" : "灰谷",
         object_name: "川辺みどり",
         polarity: req.user.includes("森野") ? "likes" : "influenced_by",
         attribution: "self",

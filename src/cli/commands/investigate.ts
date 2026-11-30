@@ -179,7 +179,7 @@ function printSummary(s: JobSummary, inv: InvestigationDeps, out: (line: string)
     if (src.kind === "failed") out(`    ${src.message}`);
     else {
       out(
-        `    保存した根拠 ${src.recorded}・名寄せ待ち ${src.pending}・保存済み ${src.duplicates}・引用が見つからず捨てた ${src.dropped}`,
+        `    保存した根拠 ${src.recorded}・名寄せ待ち ${src.pending}・保存済み ${src.duplicates}・引用が見つからず捨てた ${src.dropped}・ほかの人の発言 ${src.otherSpeakers}`,
       );
     }
   }
