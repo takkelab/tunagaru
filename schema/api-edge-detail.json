@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "group"
+          ]
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "wikidataQid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isSeed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "displayName",
+        "wikidataQid",
+        "description",
+        "isSeed"
+      ],
+      "additionalProperties": false
+    },
+    "object": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "person",
+                "group"
+              ]
+            },
+            "displayName": {
+              "type": "string"
+            },
+            "wikidataQid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "isSeed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "displayName",
+            "wikidataQid",
+            "description",
+            "isSeed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "objectNameRaw": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "polarity": {
+      "type": "string",
+      "enum": [
+        "likes",
+        "influenced_by",
+        "past_like",
+        "dislikes",
+        "denies_influence"
+      ]
+    },
+    "attribution": {
+      "type": "string",
+      "enum": [
+        "self",
+        "third_party"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "approved",
+        "rejected",
+        "pending_resolution"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "wikidata",
+        "llm",
+        "manual"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "edgeId": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "fuzzy"
+            ]
+          },
+          "attribution": {
+            "type": "string",
+            "enum": [
+              "self",
+              "third_party"
+            ]
+          },
+          "caution": {
+            "type": "boolean"
+          },
+          "startSec": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sourceDocId": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceTitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "work": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "workId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "workId",
+                  "title"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "spanStart": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "spanEnd": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "contextBefore": {
+            "type": "string"
+          },
+          "contextAfter": {
+            "type": "string"
+          },
+          "translation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workTitleRaw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fetchedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "evidenceId",
+          "edgeId",
+          "quote",
+          "match",
+          "attribution",
+          "caution",
+          "startSec",
+          "sourceDocId",
+          "sourceUrl",
+          "sourceTitle",
+          "work",
+          "spanStart",
+          "spanEnd",
+          "contextBefore",
+          "contextAfter",
+          "translation",
+          "workTitleRaw",
+          "fetchedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "subject",
+    "object",
+    "objectNameRaw",
+    "polarity",
+    "attribution",
+    "status",
+    "origin",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

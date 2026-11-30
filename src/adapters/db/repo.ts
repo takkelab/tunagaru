@@ -5,6 +5,7 @@ import { edgeRepo } from "./repo-edges.ts";
 import { entityRepo, sourceDocRepo, workRepo } from "./repo-entities.ts";
 import { costRepo, extractionRunRepo, jobRepo } from "./repo-jobs.ts";
 import { queryRepo } from "./repo-queries.ts";
+import { viewRepo } from "./repo-views.ts";
 
 export function sqliteRepo(db: Db): Repo {
   return {
@@ -16,6 +17,7 @@ export function sqliteRepo(db: Db): Repo {
     ...jobRepo(db),
     ...costRepo(db),
     ...extractionRunRepo(db),
+    ...viewRepo(db),
     // better-sqlite3 のトランザクションは入れ子にできる（内側は SAVEPOINT になる）
     transaction: (fn) => db.$client.transaction(fn)(),
   };

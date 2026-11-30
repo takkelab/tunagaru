@@ -4,7 +4,7 @@ import type { CostRepo, ExtractionRunRepo, JobRepo } from "../../app/ports/jobs.
 import type { Db } from "./open.ts";
 import { costLedger, extractionRun, job, sourceDoc } from "./schema.ts";
 
-export function jobRepo(db: Db): JobRepo {
+export function jobRepo(db: Db): Omit<JobRepo, "listJobsCreatedBetween"> {
   return {
     insertJob(record) {
       db.insert(job).values(record).run();

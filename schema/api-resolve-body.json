@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "addAlias": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entityId"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "createLocal": {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "person",
+                "group"
+              ]
+            }
+          },
+          "required": [
+            "displayName",
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "createLocal"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "discard": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "discard"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

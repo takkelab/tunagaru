@@ -110,6 +110,13 @@ export const workMark = sqliteTable("work_mark", {
   createdAt: text("created_at").notNull(),
 });
 
+/** 設定（S8）。値は JSON で持ち、ない項目は既定値を使う */
+export const setting = sqliteTable("setting", {
+  key: text("key").primaryKey(),
+  valueJson: text("value_json").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
 export const sourceDoc = sqliteTable(
   "source_doc",
   {
@@ -240,6 +247,8 @@ export const job = sqliteTable(
     state: text("state", { enum: JOB_STATES }).notNull(),
     estimateUsd: real("estimate_usd").notNull(),
     error: text("error"),
+    /** 終わったジョブの結果（出典ごとの件数と、新しく生まれた重なり）の JSON。引用は入れない */
+    resultJson: text("result_json"),
     createdAt: text("created_at").notNull(),
     updatedAt: text("updated_at").notNull(),
   },

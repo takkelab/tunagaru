@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "creator": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "group"
+                ]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "wikidataQid": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "isSeed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "displayName",
+              "wikidataQid",
+              "description",
+              "isSeed"
+            ],
+            "additionalProperties": false
+          },
+          "seedCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "approvedSeedCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "evidenceCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "seed": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "person",
+                        "group"
+                      ]
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "wikidataQid": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "isSeed": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "displayName",
+                    "wikidataQid",
+                    "description",
+                    "isSeed"
+                  ],
+                  "additionalProperties": false
+                },
+                "edgeId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "approved",
+                    "unverified"
+                  ]
+                },
+                "works": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "workId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "workId",
+                      "title"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "sourceUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "sourceTitle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startSec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "caution": {
+                  "type": "boolean"
+                },
+                "evidenceCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "seed",
+                "edgeId",
+                "status",
+                "works",
+                "snippet",
+                "sourceUrl",
+                "sourceTitle",
+                "startSec",
+                "caution",
+                "evidenceCount"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "entryWorks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "wikidataQid": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "wikidataQid",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "creator",
+          "seedCount",
+          "approvedSeedCount",
+          "evidenceCount",
+          "rows",
+          "entryWorks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nextCursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "totalCount": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "overlaps",
+    "nextCursor",
+    "totalCount"
+  ],
+  "additionalProperties": false
+}

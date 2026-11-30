@@ -9,6 +9,8 @@ export type JobRecord = {
   state: JobState;
   estimateUsd: number;
   error: string | null;
+  /** 終わったジョブの結果（JobResult）の JSON。終わるまでは null */
+  resultJson: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -42,11 +44,13 @@ export interface JobRepo {
   getJob(id: string): JobRecord | null;
   updateJob(
     id: string,
-    patch: Partial<Pick<JobRecord, "state" | "estimateUsd" | "error" | "updatedAt">>,
+    patch: Partial<Pick<JobRecord, "state" | "estimateUsd" | "error" | "resultJson" | "updatedAt">>,
   ): void;
   /** いちばん古い queued のジョブ */
   nextQueuedJob(): JobRecord | null;
   listJobsByState(state: JobState): JobRecord[];
+  /** created_at が [fromIso, toIso) に入るジョブ（作った順） */
+  listJobsCreatedBetween(fromIso: string, toIso: string): JobRecord[];
 }
 
 export interface CostRepo {

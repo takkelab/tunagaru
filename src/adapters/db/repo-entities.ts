@@ -39,7 +39,7 @@ function insertAliases(db: Db, entityId: string, aliases: readonly AliasInput[])
     .run();
 }
 
-export function entityRepo(db: Db): EntityRepo {
+export function entityRepo(db: Db): Omit<EntityRepo, "listSeeds"> {
   return {
     getEntity(id) {
       const row = db.select().from(entity).where(eq(entity.id, id)).get();
@@ -82,7 +82,12 @@ export function entityRepo(db: Db): EntityRepo {
   };
 }
 
-export function workRepo(db: Db): WorkRepo {
+export function workRepo(
+  db: Db,
+): Omit<
+  WorkRepo,
+  "listWorkCreators" | "listEvidenceByWork" | "getWorkMark" | "setWorkMark" | "listMarkedWorks"
+> {
   return {
     getWork(id) {
       return db.select().from(work).where(eq(work.id, id)).get() ?? null;

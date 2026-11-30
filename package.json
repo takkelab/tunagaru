@@ -23,7 +23,7 @@
     "test:live": "node tools/scripts/live.mjs",
     "eval": "node tools/scripts/stub.mjs eval 9",
     "metrics": "node tools/metrics/metrics.mjs",
-    "dev": "node tools/scripts/stub.mjs dev 6",
+    "dev": "node src/server/main.ts",
     "cli": "node src/cli/main.ts",
     "db:migrate": "node src/cli/main.ts db:migrate",
     "db:generate": "drizzle-kit generate",
@@ -50,8 +50,10 @@
     "vitest": "5.1.0"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.11",
     "better-sqlite3": "13.2.0",
     "drizzle-orm": "0.45.4",
+    "hono": "4.13.23",
     "zod": "4.6.7"
   }
 }

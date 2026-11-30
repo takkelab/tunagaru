@@ -14,6 +14,7 @@ import {
   locateStatements,
   planExtraction,
 } from "./extract.ts";
+import { type JobStage, jobResultJson, overlapCreatorIds } from "./job-result.ts";
 import { subjectNamesOf } from "./people.ts";
 import { recordLocated, type SourceOutcome, type Speaker } from "./record-located.ts";
 import type { ResolutionDeps } from "./resolve-entity.ts";
@@ -109,10 +110,11 @@ export type JobSummary = {
   error: string | null;
 };
 
-/** ジョブを1つ実行する。queued でなければ何もしない */
+/** ジョブを1つ実行する。queued でなければ何もしない。report には実行中の段階を知らせる */
 export async function runInvestigationJob(
   deps: InvestigationDeps,
   jobId: string,
+  report: (stage: JobStage) => void = () => {},
 ): Promise<JobSummary> {
   const job = deps.repo.getJob(jobId);
   if (!job) throw new Error(`ジョブ ${jobId} がありません`);
@@ -125,9 +127,16 @@ export async function runInvestigationJob(
     error: job.error,
   };
   if (job.state !== "queued") return summary;
+  const overlapsBefore = overlapCreatorIds(deps.repo);
 
   const finish = (state: JobRecord["state"], error: string | null): JobSummary => {
-    deps.repo.updateJob(jobId, { state, error, updatedAt: deps.clock.now().toISOString() });
+    const resultJson = jobResultJson(summary.sources, overlapsBefore, overlapCreatorIds(deps.repo));
+    deps.repo.updateJob(jobId, {
+      state,
+      error,
+      resultJson,
+      updatedAt: deps.clock.now().toISOString(),
+    });
     return { ...summary, state, error };
   };
 
@@ -141,6 +150,7 @@ export async function runInvestigationJob(
       ...deps.repo.listAliases(subject.id).map((a) => a.name),
     ];
     const sources = JSON.parse(job.sourcesJson) as JobSource[];
+    report("fetch");
     const planned = await planSources(deps, names, sources);
     summary.estimateUsd = totalEstimateUsd(planned);
     deps.repo.updateJob(jobId, {
@@ -162,7 +172,7 @@ export async function runInvestigationJob(
       // 1つの出典で例外が出ても、ほかの出典は続ける（それまでの実費は runSource の中で記録済み）
       let outcome: SourceOutcome;
       try {
-        outcome = await runSource(deps, job, { id: subject.id, names, speakerNames }, p);
+        outcome = await runSource(deps, job, { id: subject.id, names, speakerNames }, p, report);
       } catch (e) {
         outcome = { ...emptyOutcome(p.label, "failed"), message: errorMessage(e) };
       }
@@ -197,6 +207,7 @@ async function runSource(
   job: JobRecord,
   subject: Speaker & { names: string[] },
   p: PlannedSource,
+  report: (stage: JobStage) => void,
 ): Promise<SourceOutcome> {
   if (!p.ok) return { ...emptyOutcome(p.label, "failed"), message: p.message };
   const doc = persistSource(deps, p.source);
@@ -204,6 +215,7 @@ async function runSource(
   // 同じジョブの前の出典と同じ本文なら、見積もりのあとにキャッシュができている
   const cached = p.cached ?? cachedOutput(deps, p.source.contentHash);
   if (cached) {
+    report("resolve");
     const located = locateStatements(p.source.body, cached.statements);
     return recordLocated(
       deps,
@@ -215,6 +227,7 @@ async function runSource(
     );
   }
 
+  report("extract");
   const result = await extractLikes(
     deps,
     { kind: p.source.kind, title: p.source.title, body: p.source.body },
@@ -260,6 +273,7 @@ async function runSource(
   const base = { ...emptyOutcome(p.label, "extracted"), costUsd: run.costUsd };
   if (!result.ok)
     return { ...base, kind: "failed", message: `${result.reason}: ${result.message}` };
+  report("resolve");
   return recordLocated(deps, subject, doc.id, p.source.lang, result, base);
 }
 

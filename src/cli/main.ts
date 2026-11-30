@@ -8,18 +8,29 @@ import { networkFetch } from "../adapters/index.ts";
 import { HttpPageFetcher } from "../adapters/web/page-fetcher.ts";
 import { WikidataHttpClient } from "../adapters/wikidata/client.ts";
 import type { InvestigationDeps } from "../app/usecases/investigate.ts";
-import { anthropicApiKey, loadBudgetConfig, loadDotEnv } from "../shared/config/budget.ts";
+import { settingsBacked } from "../app/usecases/settings.ts";
+import { anthropicApiKey, loadDotEnv } from "../shared/config/budget.ts";
 import { EXTRACTION_MAX_OUTPUT_TOKENS, YEN_PER_USD } from "../shared/config/extraction.ts";
 import { DEFAULT_MODEL, MODEL_PRICES } from "../shared/config/models.ts";
+import { defaultSettings } from "../shared/config/settings.ts";
 import { extractionOutputJsonSchema, parseExtractionOutput } from "../shared/contract/index.ts";
 import { runBudgetCommand } from "./commands/budget.ts";
 import { runDbMigrateCommand } from "./commands/db-migrate.ts";
 import { runExtractCommand } from "./commands/extract.ts";
 import { runInvestigateCommand } from "./commands/investigate.ts";
 import { runOverlapsCommand } from "./commands/overlaps.ts";
+import { runSearchCommand } from "./commands/search.ts";
 import { runSeedCommand } from "./commands/seed.ts";
 
-const COMMANDS = ["seed", "investigate", "overlaps", "budget", "extract", "db:migrate"] as const;
+const COMMANDS = [
+  "search",
+  "seed",
+  "investigate",
+  "overlaps",
+  "budget",
+  "extract",
+  "db:migrate",
+] as const;
 const [command, ...args] = process.argv.slice(2);
 const out = (line: string) => console.log(line);
 
@@ -29,12 +40,15 @@ function modelPrice() {
   return price;
 }
 
-/** DB と外部の部品を組み立てる。API キーは LLM を呼ぶときにだけ求める */
+/**
+ * DB と外部の部品を組み立てる。API キーは LLM を呼ぶときにだけ求める。
+ * モデルと予算は、画面（S8）で保存した設定を使う（なければ .env と既定値）
+ */
 function investigationDeps(): InvestigationDeps {
   loadDotEnv();
   const clock = systemClock;
   const apiKey = anthropicApiKey();
-  return {
+  const base = {
     repo: sqliteRepo(openMigratedDb(DEFAULT_DB_PATH)),
     ids: ulidGenerator(clock),
     clock,
@@ -47,17 +61,14 @@ function investigationDeps(): InvestigationDeps {
       prices: MODEL_PRICES,
     }),
     output: { jsonSchema: extractionOutputJsonSchema(), parse: parseExtractionOutput },
-    settings: {
-      model: DEFAULT_MODEL,
-      maxOutputTokens: EXTRACTION_MAX_OUTPUT_TOKENS,
-      price: modelPrice(),
-    },
-    budget: loadBudgetConfig(),
   };
+  return settingsBacked(base, defaultSettings(), MODEL_PRICES, EXTRACTION_MAX_OUTPUT_TOKENS);
 }
 
 async function main(): Promise<number> {
   switch (command) {
+    case "search":
+      return runSearchCommand(args, { resolution: investigationDeps(), out });
     case "seed":
       return runSeedCommand(args, { resolution: investigationDeps(), out });
     case "investigate":
@@ -97,7 +108,6 @@ async function main(): Promise<number> {
       });
     default:
       out(`使い方: pnpm cli <${COMMANDS.join("|")}> ...`);
-      out("search はステップ6以降で足します。");
       return command === undefined ? 0 : 2;
   }
 }

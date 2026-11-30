@@ -11,7 +11,12 @@ import type { Repo, SourceDocRecord } from "../ports/repo.ts";
 /** 調査に渡す出典（docs/spec/api.md の Source のうち、試作品で扱うもの） */
 export type InvestigationSource =
   | { kind: "url"; url: string }
-  | { kind: "paste"; text: string; label?: string | null; url?: string | null };
+  | {
+      kind: "paste";
+      text: string;
+      label?: string | null | undefined;
+      url?: string | null | undefined;
+    };
 
 /** ジョブに保存する形。貼り付けの本文は先にファイルに保存し、ハッシュだけを持つ */
 export type JobSource =

@@ -1,5 +1,7 @@
 // 名寄せ待ちの線の確定と、別名の追加（docs/spec/data.md#主体、docs/spec/screens.md#s7-名寄せ待ちの一覧、ADR 0023）
+
 import { nameKey } from "../../domain/name-key.ts";
+import { conflict, notFound } from "../errors.ts";
 import type { AliasInput, EdgeRecord } from "../ports/repo.ts";
 import { addEvidenceToEdge, settleNewEdgeStatus } from "./edges.ts";
 import { requireEntity } from "./entities.ts";
@@ -22,7 +24,8 @@ export async function resolvePendingEdge(
 ): Promise<PendingResolved> {
   const pending = deps.repo.getEdge(edgeId);
   if (pending?.status !== "pending_resolution") {
-    throw new Error(`線 ${edgeId} は名寄せ待ちではありません`);
+    if (!pending) throw notFound(`線 ${edgeId} がありません`);
+    throw conflict(`線 ${edgeId} は名寄せ待ちではありません`);
   }
   requireEntity(deps.repo, entityId);
   if (pending.subjectId === entityId) return { kind: "skipped_self" };

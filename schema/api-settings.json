@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jpyPerUsd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "monthlyLimitJpy": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "showPastLike": {
+      "type": "boolean"
+    },
+    "bookLink": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "musicLink": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "filmLink": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "model",
+    "jpyPerUsd",
+    "monthlyLimitJpy",
+    "showPastLike",
+    "bookLink",
+    "musicLink",
+    "filmLink"
+  ],
+  "additionalProperties": false
+}
