@@ -1,5 +1,5 @@
 // 抽出のユースケース（docs/spec/data.md#事前フィルタ、#引用照合）。
-// 送る本文の選択（短ければ丸ごと、長ければ事前フィルタ。ADR 0027）→ LLM（構造化出力）→ 引用照合の順に行う。DBへの保存とキャッシュはステップ4・5で足す。
+// 送る本文の選択（短ければ丸ごと、長ければ事前フィルタ。ADR 0027）→ LLM（構造化出力）→ 引用照合の順に行う。DBへの保存とキャッシュは investigate.ts で行う。
 import { estimateUsd, type ModelPrice, type TokenUsage } from "../../domain/cost.ts";
 import {
   buildExtractionUserMessage,
@@ -58,16 +58,21 @@ export type ExtractionRun = {
   costUsd: number;
 };
 
+export type LocatedStatements = {
+  located: LocatedStatement[];
+  dropped: DroppedStatement[];
+  fuzzyMatchCount: number;
+};
+
 export type ExtractionResult =
-  | {
+  | ({
       ok: true;
       plan: ExtractionPlan;
       /** LLMを呼んだ場合の記録。該当する段落がなく呼ばなかった場合は null */
       run: ExtractionRun | null;
-      located: LocatedStatement[];
-      dropped: DroppedStatement[];
-      fuzzyMatchCount: number;
-    }
+      /** 照合前の出力（キャッシュに保存して、再利用のときにもう一度照合する） */
+      statements: ExtractedStatement[];
+    } & LocatedStatements)
   | {
       ok: false;
       plan: ExtractionPlan;
@@ -133,7 +138,7 @@ export async function extractLikes(
 ): Promise<ExtractionResult> {
   const plan = planExtraction(source, subjectNames, settings, deps.output);
   if (plan.request === null) {
-    return { ok: true, plan, run: null, located: [], dropped: [], fuzzyMatchCount: 0 };
+    return { ok: true, plan, run: null, statements: [], ...locateStatements(source.body, []) };
   }
 
   const res = await deps.llm.structured(plan.request);
@@ -157,11 +162,25 @@ export async function extractLikes(
     return { ok: false, plan, run, reason: "invalid_output", message: parsed.error };
   }
 
+  return {
+    ok: true,
+    plan,
+    run,
+    statements: parsed.value.statements,
+    ...locateStatements(source.body, parsed.value.statements),
+  };
+}
+
+/** LLMの出力の引用を、本文の中で探す。見つからないものは捨てる */
+export function locateStatements(
+  body: string,
+  statements: readonly ExtractedStatement[],
+): LocatedStatements {
   const located: LocatedStatement[] = [];
   const dropped: DroppedStatement[] = [];
-  for (const statement of parsed.value.statements) {
-    // 別名は名寄せ（ステップ4）のあとで足す。いまは LLM が返した名前だけで確かめる
-    const result = locateQuote(source.body, statement.quote, [statement.object_name]);
+  for (const statement of statements) {
+    // 別名は名寄せのあとで足す。いまは LLM が返した名前だけで確かめる
+    const result = locateQuote(body, statement.quote, [statement.object_name]);
     if (result.ok) {
       const { quote: _, ...rest } = statement;
       located.push({ ...rest, evidence: result });
@@ -170,9 +189,6 @@ export async function extractLikes(
     }
   }
   return {
-    ok: true,
-    plan,
-    run,
     located,
     dropped,
     fuzzyMatchCount: located.filter((s) => s.evidence.match === "fuzzy").length,

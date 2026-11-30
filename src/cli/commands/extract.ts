@@ -1,6 +1,6 @@
 // pnpm cli extract --source <paste|url> <file or url> [--subject <名前>]... --dry-run
 // 抽出器を単体で確かめる（docs/spec/api.md#cli）。いまは --dry-run だけ: LLMを呼ばずに、事前フィルタと見積もりを表示する。
-// LLMを呼ぶ抽出は、予算の確認と cost_ledger への記録が入るステップ5で使えるようにする。
+// LLMを呼ぶ抽出は、予算の確認と cost_ledger への記録がある pnpm cli investigate で行う。
 import type { PageFetchResult } from "../../app/ports/page-fetcher.ts";
 import {
   type ExtractionSettings,
@@ -63,7 +63,7 @@ export async function runExtractCommand(
   }
   if (!parsed.dryRun) {
     deps.out(
-      "LLMを呼ぶ抽出は、予算の確認が入るステップ5で使えるようにします。いまは --dry-run を付けてください。",
+      "extract は見積もりだけです（--dry-run を付けてください）。LLMを呼んで保存するには pnpm cli investigate を使ってください。",
     );
     return 2;
   }

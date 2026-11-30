@@ -80,9 +80,13 @@ CLI（`src/cli/`）は、server と同じ `src/app/` のユースケースを直
 | `pnpm cli search <q>`                                            | 検索する                                                      |
 | `pnpm cli seed <name or QID>`                                    | 起点に追加する                                                |
 | `pnpm cli investigate <name or QID> --source <kind> [--dry-run]` | 調査する。`--dry-run` ではLLMを呼ばずに見積もりだけを表示する |
-| `pnpm cli extract --source <kind> <url or file> --dry-run`       | 抽出器の単体での確認（`--dry-run` なしはステップ5から）       |
-| `pnpm cli overlaps`                                              | 重なりの一覧を表示する                                        |
+| `pnpm cli extract --source <kind> <url or file> --dry-run`       | 抽出器の単体での確認（見積もりだけ）                          |
+| `pnpm cli overlaps [--past-like]`                                | 重なりの一覧を表示する                                        |
 | `pnpm cli budget`                                                | 当月の使用額と残額を表示する                                  |
+
+- `investigate` の出典は `--source url <URL>` か `--source paste <file> [--label <名前>]` で、繰り返して複数を渡せる。`--dry-run` では、人物の候補の選択と見積もりまでを行い、LLMを呼ばず、DBにも書かない。起点でない人物を調査すると、起点に追加する。
+- 名前で人物が1人に決まらなければ、候補とQIDを表示して止まる。QIDで指定し直す。
+- LLMを呼ぶのは `investigate` だけ（予算の確認と実費の記録があるため）。`extract` は見積もりだけを行う。
 
 ## 契約とスキーマのずれ検知
 

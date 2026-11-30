@@ -94,6 +94,7 @@ tunagaru/
 │  ├─ domain/      AGENTS.md
 │  ├─ app/         AGENTS.md
 │  │  ├─ ports/                インターフェースだけ
+│  │  ├─ __tests__/            ポートのフェイク（メモリ上のrepo など。app と cli のテストが使う）
 │  │  └─ usecases/
 │  ├─ adapters/    AGENTS.md
 │  │  ├─ db/  wikidata/  wikipedia/  musicbrainz/  web/  anthropic/  search/  clock/  id/

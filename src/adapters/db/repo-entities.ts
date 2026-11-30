@@ -1,5 +1,5 @@
 // 主体・作品・本文の repo（EntityRepo・WorkRepo・SourceDocRepo の実装）
-import { eq, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import type {
   AliasInput,
   EntityRecord,
@@ -124,6 +124,31 @@ export function sourceDocRepo(db: Db): SourceDocRepo {
     },
     getSourceDoc(id) {
       return db.select().from(sourceDoc).where(eq(sourceDoc.id, id)).get() ?? null;
+    },
+    findLatestSourceDocByUrl(url) {
+      return (
+        db
+          .select()
+          .from(sourceDoc)
+          .where(eq(sourceDoc.url, url))
+          .orderBy(desc(sourceDoc.fetchedAt), desc(sourceDoc.id))
+          .get() ?? null
+      );
+    },
+    findSourceDocByContent(contentHash, url) {
+      return (
+        db
+          .select()
+          .from(sourceDoc)
+          .where(
+            and(
+              eq(sourceDoc.contentHash, contentHash),
+              url === null ? isNull(sourceDoc.url) : eq(sourceDoc.url, url),
+            ),
+          )
+          .orderBy(sourceDoc.id)
+          .get() ?? null
+      );
     },
   };
 }

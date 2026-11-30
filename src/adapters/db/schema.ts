@@ -1,6 +1,5 @@
 // DB のテーブル（docs/spec/data.md#テーブル）。変えたら `pnpm db:generate` でマイグレーションを作る。
 // 列挙値は domain の定数から CHECK 制約にする（列挙値の正は domain に1つだけ置く）。
-// job と cost_ledger の状態はステップ5で使い始める
 import { type SQL, sql } from "drizzle-orm";
 import {
   type AnySQLiteColumn,
@@ -16,12 +15,9 @@ import {
 import { CREATOR_ROLES } from "../../domain/creator-role.ts";
 import { EDGE_ORIGINS, EDGE_STATUSES, QUOTE_MATCHES } from "../../domain/edge.ts";
 import { ENTITY_KINDS } from "../../domain/entity.ts";
+import { COST_KINDS, COST_STATES, JOB_STATES } from "../../domain/job.ts";
 import { FOUND_BY, SOURCE_DOC_KINDS } from "../../domain/source-doc.ts";
 import { ATTRIBUTIONS, POLARITIES } from "../../domain/statement.ts";
-
-export const JOB_STATES = ["queued", "running", "done", "failed", "budget_exceeded"] as const;
-export const COST_KINDS = ["llm", "search"] as const;
-export const COST_STATES = ["reserved", "settled", "released"] as const;
 
 /** 列の値を、列挙値のどれかに限る CHECK 制約の式。値は定数なので、そのまま SQL に埋め込む */
 function oneOf(column: AnySQLiteColumn, values: readonly string[]): SQL {

@@ -7,6 +7,7 @@ import type { CountedEdge, CountedStatus } from "../../domain/overlap.ts";
 import type { QuoteMatch } from "../../domain/quote/locate.ts";
 import type { FoundBy, SourceDocKind } from "../../domain/source-doc.ts";
 import type { Attribution, Polarity } from "../../domain/statement.ts";
+import type { CostRepo, ExtractionRunRepo, JobRepo } from "./jobs.ts";
 
 export type EntityRecord = {
   id: string;
@@ -132,6 +133,10 @@ export interface WorkRepo {
 export interface SourceDocRepo {
   insertSourceDoc(doc: SourceDocRecord): void;
   getSourceDoc(id: string): SourceDocRecord | null;
+  /** 同じURLの記録のうち、いちばん新しく取得したもの */
+  findLatestSourceDocByUrl(url: string): SourceDocRecord | null;
+  /** 同じ本文（content_hash）・同じURL（null なら URL なし）の記録 */
+  findSourceDocByContent(contentHash: string, url: string | null): SourceDocRecord | null;
 }
 
 export interface EdgeRepo {
@@ -166,7 +171,15 @@ export interface QueryRepo {
   listEvidenceViews(edgeIds: readonly string[]): EvidenceView[];
 }
 
-export interface Repo extends EntityRepo, WorkRepo, SourceDocRepo, EdgeRepo, QueryRepo {
+export interface Repo
+  extends EntityRepo,
+    WorkRepo,
+    SourceDocRepo,
+    EdgeRepo,
+    QueryRepo,
+    JobRepo,
+    CostRepo,
+    ExtractionRunRepo {
   /** fn の中の書き込みを1つのトランザクションで行う。fn が例外を投げたら巻き戻す */
   transaction<T>(fn: () => T): T;
 }
